@@ -22,3 +22,11 @@ jobs:
         run: dbt build --profiles-dir . --target duckdb
       - name: Snowflake target compiles (no connection)
         run: dbt parse --profiles-dir . --target snowflake
+      - name: Build docs site
+        run: scripts/build_docs_site.sh
+      - name: Upload docs site
+        uses: actions/upload-artifact@v4
+        with:
+          name: dbt-docs-site
+          path: site/
+          retention-days: 14

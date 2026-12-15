@@ -20,11 +20,14 @@ Raw tables (one row per ...):
     exercises       exercise, with the review section or note it sits in
     figures         figure
     links           cross-reference or external link
+    module_text     module body text, without end-of-chapter review and summary blocks
+                    (used to find where glossary terms are used; never committed)
 
 Element ids are unique only within a module, so every child row is keyed by
 (book_slug, module_id, element_id).
 """
 import argparse
+import copy
 import csv
 import json
 import re
@@ -40,6 +43,9 @@ NS = {"c": COL, "md": MDML, "x": CNX}
 
 ROOT = Path(__file__).resolve().parent.parent
 WORD = re.compile(r"\w+")
+# Section classes that are end-of-chapter material rather than teaching text.
+NON_BODY = ("review-",)
+NON_BODY_EXACT = {"key-concepts", "key-equations", "summary"}
 
 
 def ln(el):
@@ -78,7 +84,7 @@ def commit_of(path):
 class Extractor:
     def __init__(self):
         self.rows = {t: [] for t in ["books", "chapters", "modules", "glossary_terms",
-                                     "term_mentions", "exercises", "figures", "links"]}
+                                     "term_mentions", "exercises", "figures", "links", "module_text"]}
 
     def book(self, spec, src):
         slug = spec["book_slug"]
@@ -145,6 +151,13 @@ class Extractor:
             module_uuid=root.findtext("x:metadata/md:uuid", namespaces=NS),
             word_count=words(content),
         ))
+        body = copy.deepcopy(content)
+        for sec in list(body.iter(f"{{{CNX}}}section")):
+            cls = sec.get("class") or ""
+            if cls.startswith(NON_BODY) or cls in NON_BODY_EXACT:
+                sec.getparent().remove(sec)
+        self.rows["module_text"].append(dict(
+            book_slug=slug, module_id=mid, body_word_count=words(body), body_text=text_of(body)))
         order = 0
         for el in content.iter():
             name = ln(el)

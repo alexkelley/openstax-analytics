@@ -6,3 +6,29 @@ models:
     columns:
       - name: exercise_key
         data_tests: [unique, not_null]
+
+  - name: int_sections_ordered
+    description: Chapter introductions and sections with reading-order ordinals per book and overall.
+    columns:
+      - name: section_key
+        data_tests: [unique, not_null]
+      - name: global_ordinal
+        data_tests: [unique, not_null]
+
+  - name: int_concepts
+    description: One row per concept (normalized glossary term) with its first defining section.
+    columns:
+      - name: concept_key
+        data_tests: [unique, not_null]
+      - name: term_normalized
+        data_tests: [unique, not_null]
+
+  - name: int_concept_usage
+    description: Concept × section pairs where the section's body text uses the term.
+    columns:
+      - name: concept_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('int_concepts')
+                field: concept_key

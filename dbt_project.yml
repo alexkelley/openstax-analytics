@@ -13,6 +13,10 @@ models:
   openstax_analytics:
     staging:
       +materialized: view
+    intermediate:
+      +materialized: table
+    marts:
+      +materialized: table
 
 seeds:
   openstax_analytics:

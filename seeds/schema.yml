@@ -7,6 +7,9 @@ seeds:
       - name: book_slug
         description: OpenStax collection slug; the book's natural key.
         data_tests: [unique, not_null]
+      - name: book_order
+        description: Reading order across books (volume number); drives cross-book ordering.
+        data_tests: [unique, not_null]
       - name: source_repo
         data_tests: [not_null]
       - name: collection_file

@@ -97,3 +97,15 @@ models:
                 field: module_id
               config:
                 severity: warn
+
+  - name: stg_module_text
+    description: Lower-cased body text per module, for matching glossary terms.
+    columns:
+      - name: module_key
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('stg_modules')
+                field: module_key

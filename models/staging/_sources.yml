@@ -13,3 +13,5 @@ sources:
       - name: exercises
       - name: figures
       - name: links
+      - name: module_text
+        description: Body text per module (no end-of-chapter review or summary blocks).

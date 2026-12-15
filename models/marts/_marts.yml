@@ -1,0 +1,127 @@
+models:
+  - name: dim_books
+    description: One row per book, with license and the source commit loaded.
+    columns:
+      - name: book_slug
+        data_tests: [unique, not_null]
+
+  - name: dim_chapters
+    columns:
+      - name: chapter_key
+        data_tests: [unique, not_null]
+      - name: book_slug
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_books'), field: book_slug}
+
+  - name: dim_sections
+    description: Teaching sections (chapter introductions included) in reading order, with size and reading time.
+    columns:
+      - name: section_key
+        data_tests: [unique, not_null]
+      - name: chapter_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_chapters'), field: chapter_key}
+      - name: reading_minutes
+        description: body_word_count / 238 (average adult reading speed for non-fiction).
+
+  - name: dim_concepts
+    description: >
+      One row per concept: a normalized glossary term, shared across books, homed at the
+      first section (in reading order across all books) whose glossary defines it.
+    columns:
+      - name: concept_key
+        data_tests: [unique, not_null]
+      - name: defining_section_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sections'), field: section_key}
+      - name: match_term
+        description: The term used for text matching (trailing parenthetical removed).
+      - name: term_word_count
+        description: >
+          Words in match_term. Single-word terms ("work", "order", "system") are also
+          everyday words, so their informal early uses dominate "before_definition";
+          rank multi-word terms first when reading that signal.
+      - name: has_symbols
+        description: Term contains math or symbols; plain-text matching is unreliable for it.
+
+  - name: fct_exercises
+    description: One row per exercise, with chapter-wide problem numbers for end-of-chapter exercises.
+    columns:
+      - name: exercise_key
+        data_tests: [unique, not_null]
+      - name: section_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sections'), field: section_key}
+
+  - name: fct_concept_usage
+    description: >
+      One row per concept and section that uses it, classified as defining,
+      after_definition or before_definition relative to the concept's first definition.
+    columns:
+      - name: concept_usage_key
+        data_tests: [unique, not_null]
+      - name: concept_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_concepts'), field: concept_key}
+      - name: section_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sections'), field: section_key}
+      - name: usage_relation
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [defining, after_definition, before_definition]
+
+  - name: mart_section_prerequisites
+    description: >
+      Prerequisite graph. Edge from section A to a later section B when B uses concepts
+      first defined in A; shared_concepts is the edge weight.
+    columns:
+      - name: edge_key
+        data_tests: [unique, not_null]
+      - name: prerequisite_section_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sections'), field: section_key}
+      - name: dependent_section_key
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_sections'), field: section_key}
+
+  - name: mart_section_metrics
+    description: One row per section with size, practice and dependency measures.
+    columns:
+      - name: section_key
+        data_tests: [unique, not_null]
+
+unit_tests:
+  - name: usage_relation_follows_reading_order
+    description: >
+      A use in the defining section is 'defining'; a later section is 'after_definition';
+      an earlier section, even in an earlier book, is 'before_definition'.
+    model: fct_concept_usage
+    given:
+      - input: ref('int_concept_usage')
+        rows:
+          - {concept_key: c1, section_key: s_def, mention_count: 3}
+          - {concept_key: c1, section_key: s_late, mention_count: 1}
+          - {concept_key: c1, section_key: s_early, mention_count: 2}
+      - input: ref('int_concepts')
+        rows:
+          - {concept_key: c1, defining_section_key: s_def, defining_book_slug: vol2, defining_global_ordinal: 20}
+      - input: ref('int_sections_ordered')
+        rows:
+          - {section_key: s_def, book_slug: vol2, global_ordinal: 20}
+          - {section_key: s_late, book_slug: vol3, global_ordinal: 30}
+          - {section_key: s_early, book_slug: vol1, global_ordinal: 5}
+    expect:
+      rows:
+        - {section_key: s_def, usage_relation: defining, is_cross_book: false}
+        - {section_key: s_late, usage_relation: after_definition, is_cross_book: true}
+        - {section_key: s_early, usage_relation: before_definition, is_cross_book: true}

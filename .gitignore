@@ -9,3 +9,4 @@ data/
 *.p8
 .user.yml
 dbt_internal_packages/
+site/

@@ -9,8 +9,9 @@ Questions it will answer: Which sections depend most on concepts defined elsewhe
 Where is a term used before the book defines it? How does exercise coverage vary by
 chapter? Which concepts do the physics volumes share?
 
-**Status:** phase 1 done: loader + staging models for University Physics Vols 1–3,
-reconciled chapter by chapter with the printed books. See the roadmap below.
+**Status:** phase 2 done (DuckDB): marts for sections, concepts, exercises and a
+prerequisite graph across University Physics Vols 1–3; 100 checks including a unit test
+and a reconciliation with the printed books. See the roadmap below.
 
 ## How it works
 
@@ -24,9 +25,37 @@ DuckDB  raw.*                  loader/load_duckdb.py (full refresh)
 staging   stg_books, stg_chapters, stg_modules, stg_exercises, stg_figures,
           stg_glossary_terms, stg_term_mentions, stg_links
 intermediate  int_exercises_numbered   chapter-wide problem numbers, as printed
-tests     keys, relationships, accepted values, and a reconciliation test against
-          the published per-chapter counts
+              int_sections_ordered     reading order within and across books
+              int_concepts             glossary terms → concepts, homed at first definition
+              int_concept_usage        where each concept appears in body text
+marts     dim_books, dim_chapters, dim_sections, dim_concepts
+          fct_exercises, fct_concept_usage
+          mart_section_prerequisites   section → later section, weighted by shared concepts
+          mart_section_metrics         size, practice and dependency per section
+tests     keys, relationships, accepted values, a unit test of the usage rules, a
+          reconciliation test against the printed books, and warning-level signals
 ```
+
+### What the marts show (3 volumes)
+
+- **997 concepts** from 1,024 glossary entries (some terms are defined in more than one
+  volume). 7,992 concept-section uses: 981 defining, 5,784 after definition (the
+  prerequisite edges), 1,227 before the book defines the term.
+- **Strongest links across volumes:** Vol 1 §2.1 (vectors) → Vol 2 §5.4, §7.2, §5.3, §6.1;
+  Vol 2 §5.1 (electric charge) → Vol 3 §6.4 and §11.1; Vol 1 §15.1 (oscillations) → Vol 3 §7.5.
+- **Most dependent sections:** Vol 3 §11.7 Evolution of the Early Universe (61 prerequisite
+  concepts, 31 from other volumes), §7.6 quantum tunneling, §11.4 particle accelerators,
+  §9.8 superconductivity.
+- **Used before defined:** "speed of light" appears in 28 sections before the glossary
+  defines it. Single-word terms ("work", "order", "system") are also everyday words, so
+  `dim_concepts.term_word_count` lets analysis rank multi-word terms first.
+
+### Known limits (stated, not hidden)
+
+Terms are matched as whole words with a simple plural rule, after dropping a trailing
+parenthetical ("binding energy (BE)" → "binding energy"). 16 concepts are never found in
+their defining section's text: Greek letters (α-ray), mid-term parentheticals ("diverging
+(or concave) lens") and curly apostrophes. A warning-level test lists them every run.
 
 Current load (3 books): 44 chapters, 338 modules, 5,001 exercises, 1,287 figures,
 1,024 glossary terms, 1,541 inline term mentions, 3,572 links.
@@ -72,9 +101,16 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 
 0. Scaffold: dbt project, DuckDB + Snowflake targets, CI. ✅
 1. Loader + staging models, reconciled with the printed books (Vols 1–3). ✅
-2. Marts, tests and docs for Volumes 1–3; dbt docs site on GitHub Pages.
+2. Marts, tests and docs for Volumes 1–3 (DuckDB). ✅ Docs site built in CI as an artifact;
+   GitHub Pages once the repo is public. Snowflake load to follow.
 3. Metrics layer and a public dashboard.
 4. AI Q&A over the metrics layer, with an evaluation set.
+
+## Docs site
+
+`scripts/build_docs_site.sh` builds the dbt docs (lineage graph, model and column docs,
+tests) into `site/`, copying only the docs app and its metadata. CI uploads it as the
+`dbt-docs-site` artifact on every run.
 
 ## License
 
