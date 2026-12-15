@@ -1,5 +1,7 @@
 # OpenStax Textbook Analytics
 
+[![pipeline](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml) · [dbt docs](https://alexkelley.github.io/openstax-analytics/)
+
 An analytics-engineering project over the source of OpenStax's open textbooks: load the
 CNXML source into a warehouse, model it with dbt into a tested, documented star schema,
 define metrics once, and build a dashboard and an AI Q&A layer that answer from those
@@ -101,16 +103,19 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 
 0. Scaffold: dbt project, DuckDB + Snowflake targets, CI. ✅
 1. Loader + staging models, reconciled with the printed books (Vols 1–3). ✅
-2. Marts, tests and docs for Volumes 1–3 (DuckDB). ✅ Docs site built in CI as an artifact;
-   GitHub Pages once the repo is public. Snowflake load to follow.
+2. Marts, tests and docs for Volumes 1–3 (DuckDB). ✅ Docs site live on GitHub Pages.
+   Snowflake load to follow.
 3. Metrics layer and a public dashboard.
 4. AI Q&A over the metrics layer, with an evaluation set.
 
 ## Docs site
 
-`scripts/build_docs_site.sh` builds the dbt docs (lineage graph, model and column docs,
-tests) into `site/`, copying only the docs app and its metadata. CI uploads it as the
-`dbt-docs-site` artifact on every run.
+**Live: https://alexkelley.github.io/openstax-analytics/**: lineage graph, model and
+column docs, tests. Rebuilt and published by CI on every push to `main`.
+
+`scripts/build_docs_site.sh` builds it into `site/`, copying only the dbt v2 docs app and
+its metadata (no compiled SQL, run artifacts or data). It's built in CI so it carries no
+local paths.
 
 ## License
 
