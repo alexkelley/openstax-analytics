@@ -8,7 +8,7 @@ per raw table into data/raw/. No transformation beyond parsing: ordering, number
 and metrics happen in dbt.
 
     python loader/extract.py                     # clone sources into data/src/
-    python loader/extract.py --src ~/openstax-physics/src   # reuse an existing clone
+    python loader/extract.py --src path/to/osbooks-clone   # reuse an existing clone
     python loader/extract.py --books university-physics-volume-1
 
 Raw tables (one row per ...):
