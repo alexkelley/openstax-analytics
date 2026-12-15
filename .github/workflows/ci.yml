@@ -37,7 +37,9 @@ jobs:
       - name: Install MetricFlow (own venv; it brings dbt-core v1)
         run: python -m venv .venv-mf && .venv-mf/bin/pip install -r requirements-metricflow.txt
       - name: Validate metrics against the warehouse
-        run: DBT_PROFILES_DIR=$PWD .venv-mf/bin/mf validate-configs
+        # MetricFlow reads target/semantic_manifest.json from the last parse, so re-parse for
+        # DuckDB (the Snowflake parse above would point it at OPENSTAX.ANALYTICS).
+        run: dbt parse --profiles-dir . --target duckdb && DBT_PROFILES_DIR=$PWD .venv-mf/bin/mf validate-configs
       - name: Build site (dashboard from Semantic Layer queries + dbt docs)
         run: MF=$PWD/.venv-mf/bin/mf scripts/build_site.sh
       - name: Upload docs site
