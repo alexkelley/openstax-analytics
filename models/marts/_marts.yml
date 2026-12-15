@@ -9,6 +9,11 @@ models:
     columns:
       - name: chapter_key
         data_tests: [unique, not_null]
+      - name: course_chapter_number
+        description: >
+          Chapter number across the three volumes read as one course, 1–44 in reading
+          order (Vol 2 ch 1 = 18, Vol 3 ch 1 = 34).
+        data_tests: [unique, not_null]
       - name: book_slug
         data_tests:
           - relationships:
@@ -109,10 +114,15 @@ models:
           type: primary
           name: section
       - name: book_slug
-        description: Which volume.
+        description: Which printed volume the section is in (the course spans all three).
         dimension:
           type: categorical
       - name: chapter_number
+        description: Chapter number as printed, within its volume.
+        dimension:
+          type: categorical
+      - name: course_chapter_number
+        description: Chapter number across the three volumes as one course (1–44).
         dimension:
           type: categorical
       - name: module_role
@@ -166,8 +176,9 @@ models:
         description: Concept uses that rely on a definition from an earlier section.
         type: simple
         agg: sum
-      - name: prerequisite_concepts_other_books
-        label: Prerequisite concepts from other volumes
+      - name: prerequisite_concepts_earlier_chapters
+        label: Prerequisite concepts from earlier chapters
+        description: Prerequisite concept uses whose definition is in an earlier chapter of the course.
         type: simple
         agg: sum
       - name: concepts_used_before_definition
@@ -180,11 +191,13 @@ models:
         type: ratio
         numerator: answered_exercises
         denominator: end_of_chapter_exercises
-      - name: cross_book_prerequisite_share
-        label: Cross-volume share of prerequisites
-        description: Share of prerequisite concept uses whose definition is in another volume.
+      - name: earlier_chapter_prerequisite_share
+        label: Earlier-chapter share of prerequisites
+        description: >
+          Share of prerequisite concept uses whose definition is in an earlier chapter
+          (rather than earlier in the same chapter): how far back the course reaches.
         type: ratio
-        numerator: prerequisite_concepts_other_books
+        numerator: prerequisite_concepts_earlier_chapters
         denominator: prerequisite_concepts
       - name: exercises_per_section
         label: Exercises per section
@@ -200,7 +213,8 @@ unit_tests:
   - name: usage_relation_follows_reading_order
     description: >
       A use in the defining section is 'defining'; a later section is 'after_definition';
-      an earlier section, even in an earlier book, is 'before_definition'.
+      an earlier section is 'before_definition'. is_cross_chapter separates uses in
+      the defining chapter from uses in other chapters of the course.
     model: fct_concept_usage
     given:
       - input: ref('int_concept_usage')
@@ -208,16 +222,19 @@ unit_tests:
           - {concept_key: c1, section_key: s_def, mention_count: 3}
           - {concept_key: c1, section_key: s_late, mention_count: 1}
           - {concept_key: c1, section_key: s_early, mention_count: 2}
+          - {concept_key: c1, section_key: s_same_ch, mention_count: 1}
       - input: ref('int_concepts')
         rows:
           - {concept_key: c1, defining_section_key: s_def, defining_book_slug: vol2, defining_global_ordinal: 20}
       - input: ref('int_sections_ordered')
         rows:
-          - {section_key: s_def, book_slug: vol2, global_ordinal: 20}
-          - {section_key: s_late, book_slug: vol3, global_ordinal: 30}
-          - {section_key: s_early, book_slug: vol1, global_ordinal: 5}
+          - {section_key: s_def, book_slug: vol2, chapter_key: vol2/ch3, global_ordinal: 20}
+          - {section_key: s_same_ch, book_slug: vol2, chapter_key: vol2/ch3, global_ordinal: 22}
+          - {section_key: s_late, book_slug: vol3, chapter_key: vol3/ch1, global_ordinal: 30}
+          - {section_key: s_early, book_slug: vol1, chapter_key: vol1/ch9, global_ordinal: 5}
     expect:
       rows:
-        - {section_key: s_def, usage_relation: defining, is_cross_book: false}
-        - {section_key: s_late, usage_relation: after_definition, is_cross_book: true}
-        - {section_key: s_early, usage_relation: before_definition, is_cross_book: true}
+        - {section_key: s_def, usage_relation: defining, is_cross_chapter: false}
+        - {section_key: s_same_ch, usage_relation: after_definition, is_cross_chapter: false}
+        - {section_key: s_late, usage_relation: after_definition, is_cross_chapter: true}
+        - {section_key: s_early, usage_relation: before_definition, is_cross_chapter: true}

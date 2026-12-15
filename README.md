@@ -7,14 +7,16 @@ CNXML source into a warehouse, model it with dbt into a tested, documented star 
 define metrics once, and build a dashboard and an AI Q&A layer that answer from those
 governed definitions.
 
-Questions it will answer: Which sections depend most on concepts defined elsewhere?
-Where is a term used before the book defines it? How does exercise coverage vary by
-chapter? Which concepts do the physics volumes share?
+The three volumes of *University Physics* are analysed as **one course**: 44 chapters in
+reading order (Vol 1 = chapters 1–17, Vol 2 = 18–33, Vol 3 = 34–44;
+`dim_chapters.course_chapter_number`). Questions it answers: Which chapters lean on which
+earlier chapters? Which sections depend most on concepts defined earlier? Where is a
+term used before the course defines it? How does exercise coverage vary by chapter?
 
 **Status:** phase 3 done: a Semantic Layer of 13 metrics, queried with MetricFlow, feeds
 a public [dashboard](https://alexkelley.github.io/openstax-analytics/). Underneath: marts for
 sections, concepts, exercises and a prerequisite graph across University Physics Vols 1–3,
-103 checks (unit test, reconciliation with the printed books, strict SQL type-checking)
+105 checks (unit test, reconciliation with the printed books, strict SQL type-checking)
 and column-level lineage in the docs. See the roadmap below.
 
 ## How it works
@@ -29,7 +31,7 @@ DuckDB  raw.*                  loader/load_duckdb.py (full refresh)
 staging   stg_books, stg_chapters, stg_modules, stg_exercises, stg_figures,
           stg_glossary_terms, stg_term_mentions, stg_links
 intermediate  int_exercises_numbered   chapter-wide problem numbers, as printed
-              int_sections_ordered     reading order within and across books
+              int_sections_ordered     reading order and course chapter numbers (1–44)
               int_concepts             glossary terms → concepts, homed at first definition
               int_concept_usage        where each concept appears in body text
 marts     dim_books, dim_chapters, dim_sections, dim_concepts
@@ -48,22 +50,21 @@ site      Observable Framework dashboard (/) + dbt docs with column lineage (/do
 Metrics are defined once, in the new dbt Semantic Layer YAML on `mart_section_metrics`
 (`models/marts/_marts.yml`): counts and sums (sections, reading minutes, exercises,
 concepts defined, prerequisite uses), ratios (`answer_coverage`,
-`cross_book_prerequisite_share`) and a derived metric (`exercises_per_section`). dbt v2's
+`earlier_chapter_prerequisite_share`) and a derived metric (`exercises_per_section`). dbt v2's
 own `dbt sl` needs a dbt platform account, so queries run locally with open-source
 **MetricFlow** (`requirements-metricflow.txt`, its own venv since it brings dbt-core v1).
 CI validates every metric against the warehouse, and the dashboard's headline numbers are
 MetricFlow query results:
 
 ```
-mf query --metrics sections,end_of_chapter_exercises,answer_coverage,cross_book_prerequisite_share \
-         --group-by section__book_slug
+mf query --metrics sections,end_of_chapter_exercises,answer_coverage,earlier_chapter_prerequisite_share
+mf query --metrics prerequisite_concepts,earlier_chapter_prerequisite_share \
+         --group-by section__course_chapter_number
 ```
 
-| Volume | Sections | Exercises | Answer coverage | Prerequisites from earlier volumes |
+| Chapters | Sections | Exercises | Answer coverage | Prerequisite uses from earlier chapters |
 |---|---|---|---|---|
-| 1 | 116 | 1,848 | 50% | 0% |
-| 2 | 111 | 1,582 | 50% | 52% |
-| 3 | 87 | 1,216 | 50% | 71% |
+| 44 | 314 | 4,646 | 50% | 86% (4,962 of 5,784) |
 
 ### Strict SQL analysis
 
@@ -72,16 +73,20 @@ issues DuckDB tolerates at run time but other warehouses wouldn't: `len()` on li
 `array_length()`), and timestamp-vs-date comparisons in the time spine. The site build
 runs it on every push, and it also produces the column-level lineage shown in the docs.
 
-### What the marts show (3 volumes)
+### What the marts show (one 44-chapter course)
 
-- **997 concepts** from 1,024 glossary entries (some terms are defined in more than one
-  volume). 7,992 concept-section uses: 981 defining, 5,784 after definition (the
-  prerequisite edges), 1,227 before the book defines the term.
-- **Strongest links across volumes:** Vol 1 §2.1 (vectors) → Vol 2 §5.4, §7.2, §5.3, §6.1;
-  Vol 2 §5.1 (electric charge) → Vol 3 §6.4 and §11.1; Vol 1 §15.1 (oscillations) → Vol 3 §7.5.
-- **Most dependent sections:** Vol 3 §11.7 Evolution of the Early Universe (61 prerequisite
-  concepts, 31 from other volumes), §7.6 quantum tunneling, §11.4 particle accelerators,
-  §9.8 superconductivity.
+Sections are labelled by course chapter (44.7 = Vol 3 §11.7).
+
+- **997 concepts** from 1,024 glossary entries (a term a later volume defines again stays
+  one concept). 7,992 concept-section uses: 981 defining, 5,784 after definition (the
+  prerequisite edges), 1,227 before the course defines the term.
+- **The course reaches back:** 86% of prerequisite uses rely on an earlier chapter rather
+  than earlier in the same chapter; 3,654 of 4,041 prerequisite edges cross chapters.
+- **Strongest links between chapters:** §22.1 Electric Charge → §44.1, §39.4, §24.2;
+  §2.1 Scalars and Vectors → §22.4; §15.1 Simple Harmonic Motion → §16.2, §16.4.
+- **Most dependent sections:** §44.7 Evolution of the Early Universe (61 prerequisite
+  concepts, 46 from earlier chapters), §40.6 quantum tunneling, §44.4 particle
+  accelerators, §42.8 superconductivity.
 - **Used before defined:** "speed of light" appears in 28 sections before the glossary
   defines it. Single-word terms ("work", "order", "system") are also everyday words, so
   `dim_concepts.term_word_count` lets analysis rank multi-word terms first.

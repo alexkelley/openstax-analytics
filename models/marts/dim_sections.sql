@@ -5,6 +5,7 @@ select
     s.book_slug,
     s.chapter_key,
     s.chapter_number,
+    s.course_chapter_number,
     s.section_number,
     s.section_label,
     s.section_title,

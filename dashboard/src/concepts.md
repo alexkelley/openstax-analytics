@@ -1,16 +1,21 @@
 # Concepts
 
-A **concept** is a glossary term, matched across volumes ("kinetic energy" in Vol 1 and
-Vol 2 is one concept), homed at its first definition in reading order. Data:
-`dim_concepts`, `fct_concept_usage`.
+A **concept** is a glossary term, homed at its first definition in the course (the three
+volumes read in order). When a later volume defines the same term again ("kinetic energy"
+in Vol 1 and Vol 2), it stays one concept. Sections are labelled by course chapter
+(37.4 = Vol 3 §6.4). Data: `dim_concepts`, `fct_concept_usage`.
 
 ```js
-const concepts = await FileAttachment("data/concepts.csv").csv({typed: true});
+import {courseSection, printedSection} from "./components/load.js";
+const concepts = (await FileAttachment("data/concepts.csv").csv({typed: true}))
+  .map((d) => ({...d,
+    defined_in: courseSection(d.defined_in_course_chapter, d.defined_in_section),
+    printed: printedSection(d.defined_in_volume, d.defined_in_chapter, d.defined_in_section)}));
 ```
 
 <div class="card">
 
-## Used before the book defines them
+## Used before the course defines them
 
 Multi-word terms that appear in sections *before* their glossary definition. Single
 words ("work", "order", "system") are left out here: they are also everyday words.
@@ -25,7 +30,8 @@ display(Plot.plot({
   y: {label: null},
   marks: [
     Plot.barX(early, {y: "term", x: "sections_before_definition", sort: {y: "-x"},
-      fill: "var(--theme-foreground-focus)", tip: {channels: {defined: (d) => `Vol ${d.defined_in_volume} §${d.defined_in_section}`}}}),
+      fill: "var(--theme-foreground-focus)",
+      tip: true, channels: {"Defined in §": "defined_in", "In the books": "printed"}}),
     Plot.ruleX([0])
   ]
 }));
@@ -43,8 +49,8 @@ const search = view(Inputs.search(concepts, {placeholder: "Search concepts…"})
 
 ```js
 display(Inputs.table(search, {
-  columns: ["term", "defined_in_volume", "defined_in_section", "defined_in_title", "sections_using", "sections_before_definition", "books_defining"],
-  header: {term: "Concept", defined_in_volume: "Vol", defined_in_section: "§", defined_in_title: "Defined in", sections_using: "Sections using", sections_before_definition: "Used before definition", books_defining: "Volumes defining"},
+  columns: ["term", "defined_in", "defined_in_title", "printed", "sections_using", "sections_before_definition"],
+  header: {term: "Concept", defined_in: "Defined in §", defined_in_title: "Section", printed: "In the books", sections_using: "Sections using", sections_before_definition: "Used before definition"},
   rows: 20
 }));
 ```
