@@ -19,13 +19,17 @@ const crossChapter = edges.filter((d) => d.is_cross_chapter);
 
 Each cell counts the concepts a chapter (column) uses that were first defined in an
 earlier chapter (row). Darker = more shared concepts. Links between sections of the same
-chapter are left out, so everything sits above the diagonal.
+chapter are left out, so everything sits above the diagonal. Tick rows in
+**Strongest links between chapters** below to outline their chapter pairs here.
 
 ```js
 const chapterLinks = d3.flatRollup(crossChapter, (v) => d3.sum(v, (d) => d.shared_concepts),
   (d) => d.from_course_chapter, (d) => d.to_course_chapter)
   .map(([from, to, value]) => ({from, to, value}));
 const domain = d3.range(1, index.size + 1);
+// Chapter pairs of the rows ticked in the table below (one outline per pair).
+const pickedPairs = d3.groups(picked, (d) => `${d.fromCh}>${d.toCh}`)
+  .map(([, rows]) => ({from: rows[0].fromCh, to: rows[0].toCh}));
 display(Plot.plot({
   width: Math.max(640, width),
   height: Math.max(640, width) - 40,
@@ -41,7 +45,10 @@ display(Plot.plot({
       x: "to", y: "from", fill: "value",
       tip: {format: {x: false, y: false}},
       channels: {Defines: (d) => chapterName(index, d.from), Uses: (d) => chapterName(index, d.to)}
-    })
+    }),
+    Plot.cell(pickedPairs, {x: "to", y: "from", fill: "none", stroke: "var(--theme-foreground)", strokeWidth: 2.5, inset: -1.5}),
+    Plot.ruleX(pickedPairs, {x: "to", stroke: "var(--theme-foreground-focus)", strokeOpacity: 0.35}),
+    Plot.ruleY(pickedPairs, {y: "from", stroke: "var(--theme-foreground-focus)", strokeOpacity: 0.35})
   ]
 }));
 ```
@@ -52,17 +59,19 @@ display(Plot.plot({
 
 ## Strongest links between chapters
 
-Section pairs in different chapters, by number of shared concepts.
+Section pairs in different chapters, by number of shared concepts. Tick a row to outline
+its chapter pair on the heatmap above.
 
 ```js
 const strongest = crossChapter.slice(0, 40).map((d) => ({
+  fromCh: d.from_course_chapter, toCh: d.to_course_chapter,
   from: courseSection(d.from_course_chapter, d.from_section), from_title: d.from_title,
   to: courseSection(d.to_course_chapter, d.to_section), to_title: d.to_title,
   gap: d.to_course_chapter - d.from_course_chapter,
   shared_concepts: d.shared_concepts, concepts: d.concepts,
   printed: `${printedSection(d.from_volume, d.from_chapter, d.from_section)} → ${printedSection(d.to_volume, d.to_chapter, d.to_section)}`
 }));
-display(Inputs.table(strongest, {
+const picked = view(Inputs.table(strongest, {
   columns: ["from", "from_title", "to", "to_title", "gap", "shared_concepts", "concepts", "printed"],
   header: {from: "From §", from_title: "Defines", to: "To §", to_title: "Uses", gap: "Chapters apart", shared_concepts: "Shared", concepts: "Concepts", printed: "In the books"},
   width: {from: 60, from_title: 200, to: 60, to_title: 200, gap: 80, shared_concepts: 60, concepts: 320, printed: 200},
