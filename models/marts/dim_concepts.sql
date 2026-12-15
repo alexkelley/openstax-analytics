@@ -3,7 +3,7 @@ select
     c.term_normalized,
     c.term_display,
     c.match_term,
-    len(string_split(c.match_term, ' '))          as term_word_count,
+    array_length(string_split(c.match_term, ' '))          as term_word_count,
     c.defining_section_key,
     c.defining_book_slug,
     c.definition_count,

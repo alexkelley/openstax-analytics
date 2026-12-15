@@ -6,5 +6,6 @@ select
     license_name,
     license_url,
     source_repo,
-    source_commit
+    source_commit,
+    source_commit_date::date                      as source_commit_date
 from {{ source('raw', 'books') }}

@@ -29,8 +29,17 @@ jobs:
         run: dbt build --profiles-dir . --target duckdb
       - name: Snowflake target compiles (no connection)
         run: dbt parse --profiles-dir . --target snowflake
-      - name: Build docs site
-        run: scripts/build_docs_site.sh
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: npm
+          cache-dependency-path: dashboard/package-lock.json
+      - name: Install MetricFlow (own venv; it brings dbt-core v1)
+        run: python -m venv .venv-mf && .venv-mf/bin/pip install -r requirements-metricflow.txt
+      - name: Validate metrics against the warehouse
+        run: DBT_PROFILES_DIR=$PWD .venv-mf/bin/mf validate-configs
+      - name: Build site (dashboard from Semantic Layer queries + dbt docs)
+        run: MF=$PWD/.venv-mf/bin/mf scripts/build_site.sh
       - name: Upload docs site
         uses: actions/upload-pages-artifact@v3
         with:

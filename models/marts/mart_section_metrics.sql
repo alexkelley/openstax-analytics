@@ -29,6 +29,9 @@ concepts as (
 select
     s.section_key,
     s.book_slug,
+    s.chapter_key,
+    s.chapter_number,
+    s.module_role,
     s.section_label,
     s.section_title,
     s.global_ordinal,
@@ -41,8 +44,10 @@ select
     coalesce(c.concepts_defined, 0)               as concepts_defined,
     coalesce(c.prerequisite_concepts, 0)          as prerequisite_concepts,
     coalesce(c.prerequisite_concepts_other_books, 0) as prerequisite_concepts_other_books,
-    coalesce(c.concepts_used_before_definition, 0) as concepts_used_before_definition
+    coalesce(c.concepts_used_before_definition, 0) as concepts_used_before_definition,
+    b.source_commit_date                        as as_of_date
 from sections s
+join {{ ref('dim_books') }} b using (book_slug)
 left join exercises e using (section_key)
 left join figures f using (section_key)
 left join concepts c using (section_key)

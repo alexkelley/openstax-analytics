@@ -13,7 +13,7 @@ texts as (
 ),
 candidates as (
     select c.concept_key, x.section_key,
-           len(regexp_extract_all(x.body_text_lower, c.pattern)) as mention_count
+           array_length(regexp_extract_all(x.body_text_lower, c.pattern)) as mention_count
     from concepts c
     join texts x on contains(x.body_text_lower, c.match_term)
 )

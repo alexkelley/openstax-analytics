@@ -95,10 +95,106 @@ models:
               arguments: {to: ref('dim_sections'), field: section_key}
 
   - name: mart_section_metrics
-    description: One row per section with size, practice and dependency measures.
+    description: >
+      One row per section with size, practice and dependency measures. Also the
+      semantic model behind the project's metrics: define once here, query anywhere.
+    semantic_model:
+      enabled: true
+      name: sections
+    agg_time_dimension: as_of_date
     columns:
       - name: section_key
         data_tests: [unique, not_null]
+        entity:
+          type: primary
+          name: section
+      - name: book_slug
+        description: Which volume.
+        dimension:
+          type: categorical
+      - name: chapter_number
+        dimension:
+          type: categorical
+      - name: module_role
+        description: introduction (chapter opener) or section.
+        dimension:
+          type: categorical
+      - name: section_label
+        description: Book section number, e.g. "7.2".
+        dimension:
+          type: categorical
+      - name: as_of_date
+        description: Commit date of the OpenStax source this load came from.
+        granularity: day
+        dimension:
+          type: time
+    metrics:
+      - name: sections
+        label: Sections
+        description: Number of teaching sections (chapter introductions included).
+        type: simple
+        agg: count
+        expr: section_key
+      - name: reading_minutes
+        label: Reading time (minutes)
+        description: Body words / 238 words per minute, summed.
+        type: simple
+        agg: sum
+      - name: end_of_chapter_exercises
+        label: End-of-chapter exercises
+        type: simple
+        agg: sum
+      - name: answered_exercises
+        label: Exercises with answers in the book
+        type: simple
+        agg: sum
+      - name: check_understanding_items
+        label: Check Your Understanding items
+        type: simple
+        agg: sum
+      - name: figures
+        label: Figures
+        type: simple
+        agg: sum
+      - name: concepts_defined
+        label: Concepts defined
+        description: Concepts whose first definition is in these sections.
+        type: simple
+        agg: sum
+      - name: prerequisite_concepts
+        label: Prerequisite concepts
+        description: Concept uses that rely on a definition from an earlier section.
+        type: simple
+        agg: sum
+      - name: prerequisite_concepts_other_books
+        label: Prerequisite concepts from other volumes
+        type: simple
+        agg: sum
+      - name: concepts_used_before_definition
+        label: Concepts used before definition
+        type: simple
+        agg: sum
+      - name: answer_coverage
+        label: Answer coverage
+        description: Share of end-of-chapter exercises answered in the book.
+        type: ratio
+        numerator: answered_exercises
+        denominator: end_of_chapter_exercises
+      - name: cross_book_prerequisite_share
+        label: Cross-volume share of prerequisites
+        description: Share of prerequisite concept uses whose definition is in another volume.
+        type: ratio
+        numerator: prerequisite_concepts_other_books
+        denominator: prerequisite_concepts
+      - name: exercises_per_section
+        label: Exercises per section
+        type: derived
+        expr: exercises / section_count
+        input_metrics:
+          - name: end_of_chapter_exercises
+            alias: exercises
+          - name: sections
+            alias: section_count
 
 unit_tests:
   - name: usage_relation_follows_reading_order

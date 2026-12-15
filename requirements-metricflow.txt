@@ -1,0 +1,5 @@
+# Open-source MetricFlow for local metric queries (dbt v2's `dbt sl` needs dbt platform).
+# Install in its own venv: it brings dbt-core v1 to parse the project, which would
+# conflict with dbt v2. DuckDB pinned to the 1.5 series, same as requirements.txt.
+dbt-metricflow[dbt-duckdb]==0.16.0
+duckdb>=1.5,<1.6

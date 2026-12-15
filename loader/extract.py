@@ -81,6 +81,11 @@ def commit_of(path):
     return r.stdout.strip() or None
 
 
+def commit_date_of(path):
+    r = subprocess.run(["git", "-C", str(path), "log", "-1", "--format=%cs"], capture_output=True, text=True)
+    return r.stdout.strip() or None
+
+
 class Extractor:
     def __init__(self):
         self.rows = {t: [] for t in ["books", "chapters", "modules", "glossary_terms",
@@ -100,6 +105,7 @@ class Extractor:
             license_url=lic.get("url") if lic is not None else None,
             source_repo=spec["source_repo"],
             source_commit=commit_of(src),
+            source_commit_date=commit_date_of(src),
         ))
         chapter_no = 0
         seen_chapter = False

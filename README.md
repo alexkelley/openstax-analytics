@@ -1,6 +1,6 @@
 # OpenStax Textbook Analytics
 
-[![pipeline](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml) · [dbt docs](https://alexkelley.github.io/openstax-analytics/)
+[![pipeline](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml) · **[Dashboard](https://alexkelley.github.io/openstax-analytics/)** · [dbt docs](https://alexkelley.github.io/openstax-analytics/docs/)
 
 An analytics-engineering project over the source of OpenStax's open textbooks: load the
 CNXML source into a warehouse, model it with dbt into a tested, documented star schema,
@@ -11,9 +11,11 @@ Questions it will answer: Which sections depend most on concepts defined elsewhe
 Where is a term used before the book defines it? How does exercise coverage vary by
 chapter? Which concepts do the physics volumes share?
 
-**Status:** phase 2 done (DuckDB): marts for sections, concepts, exercises and a
-prerequisite graph across University Physics Vols 1–3; 100 checks including a unit test
-and a reconciliation with the printed books. See the roadmap below.
+**Status:** phase 3 done: a Semantic Layer of 13 metrics, queried with MetricFlow, feeds
+a public [dashboard](https://alexkelley.github.io/openstax-analytics/). Underneath: marts for
+sections, concepts, exercises and a prerequisite graph across University Physics Vols 1–3,
+103 checks (unit test, reconciliation with the printed books, strict SQL type-checking)
+and column-level lineage in the docs. See the roadmap below.
 
 ## How it works
 
@@ -36,7 +38,39 @@ marts     dim_books, dim_chapters, dim_sections, dim_concepts
           mart_section_metrics         size, practice and dependency per section
 tests     keys, relationships, accepted values, a unit test of the usage rules, a
           reconciliation test against the printed books, and warning-level signals
+metrics   Semantic Layer on mart_section_metrics: 13 metrics (simple, ratio, derived)
+          → MetricFlow queries → dashboard headline tables
+site      Observable Framework dashboard (/) + dbt docs with column lineage (/docs/)
 ```
+
+### Metrics layer
+
+Metrics are defined once, in the new dbt Semantic Layer YAML on `mart_section_metrics`
+(`models/marts/_marts.yml`): counts and sums (sections, reading minutes, exercises,
+concepts defined, prerequisite uses), ratios (`answer_coverage`,
+`cross_book_prerequisite_share`) and a derived metric (`exercises_per_section`). dbt v2's
+own `dbt sl` needs a dbt platform account, so queries run locally with open-source
+**MetricFlow** (`requirements-metricflow.txt`, its own venv since it brings dbt-core v1).
+CI validates every metric against the warehouse, and the dashboard's headline numbers are
+MetricFlow query results:
+
+```
+mf query --metrics sections,end_of_chapter_exercises,answer_coverage,cross_book_prerequisite_share \
+         --group-by section__book_slug
+```
+
+| Volume | Sections | Exercises | Answer coverage | Prerequisites from earlier volumes |
+|---|---|---|---|---|
+| 1 | 116 | 1,848 | 50% | 0% |
+| 2 | 111 | 1,582 | 50% | 52% |
+| 3 | 87 | 1,216 | 50% | 71% |
+
+### Strict SQL analysis
+
+dbt v2 can type-check every model's SQL (`--static-analysis strict`). It found three
+issues DuckDB tolerates at run time but other warehouses wouldn't: `len()` on lists (now
+`array_length()`), and timestamp-vs-date comparisons in the time spine. The site build
+runs it on every push, and it also produces the column-level lineage shown in the docs.
 
 ### What the marts show (3 volumes)
 
@@ -95,6 +129,14 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 .venv/bin/dbt build --profiles-dir . --target snowflake  # needs SNOWFLAKE_* env vars
 ```
 
+Metrics and dashboard (Node 18+):
+
+```bash
+python3 -m venv .venv-mf && .venv-mf/bin/pip install -r requirements-metricflow.txt
+DBT_PROFILES_DIR=$PWD .venv-mf/bin/mf query --metrics sections,answer_coverage --group-by section__book_slug
+PATH=$PWD/.venv/bin:$PATH MF=$PWD/.venv-mf/bin/mf scripts/build_site.sh   # → site/
+```
+
 Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER`,
 `SNOWFLAKE_PRIVATE_KEY_PATH` (and optionally `SNOWFLAKE_ROLE`, `SNOWFLAKE_WAREHOUSE`,
 `SNOWFLAKE_DATABASE`, `SNOWFLAKE_SCHEMA`).
@@ -105,16 +147,20 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 1. Loader + staging models, reconciled with the printed books (Vols 1–3). ✅
 2. Marts, tests and docs for Volumes 1–3 (DuckDB). ✅ Docs site live on GitHub Pages.
    Snowflake load to follow.
-3. Metrics layer and a public dashboard.
+3. Metrics layer (Semantic Layer + MetricFlow) and a public dashboard. ✅
 4. AI Q&A over the metrics layer, with an evaluation set.
 
-## Docs site
+## Site
 
-**Live: https://alexkelley.github.io/openstax-analytics/**: lineage graph, model and
-column docs, tests. Rebuilt and published by CI on every push to `main`.
+- **Dashboard:** https://alexkelley.github.io/openstax-analytics/ (prerequisites,
+  concepts, exercises, method). [Observable Framework](https://observablehq.com/framework/)
+  static site, source in `dashboard/`.
+- **dbt docs:** https://alexkelley.github.io/openstax-analytics/docs/ (lineage graph with
+  column-level lineage, model and column docs, tests).
 
-`scripts/build_docs_site.sh` builds it into `site/`, copying only the dbt v2 docs app and
-its metadata (no compiled SQL, run artifacts or data). It's built in CI so it carries no
+`scripts/build_site.sh` exports dashboard data (MetricFlow queries + mart extracts, counts
+and titles only), builds the dashboard, and adds the docs app with its metadata (no compiled
+SQL, run artifacts or data). CI publishes it on every push to `main`, so it carries no
 local paths.
 
 ## License
