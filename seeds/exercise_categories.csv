@@ -1,0 +1,6 @@
+section_class,note_class,exercise_category,category_order,is_end_of_chapter
+review-conceptual-questions,,conceptual_question,1,true
+review-problems,,problem,2,true
+review-additional-problems,,additional_problem,3,true
+review-challenge,,challenge_problem,4,true
+,check-understanding,check_your_understanding,,false

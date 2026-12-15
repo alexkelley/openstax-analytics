@@ -1,8 +1,8 @@
 seeds:
-  - name: books
+  - name: book_registry
     description: >
-      Registry of the OpenStax books this project ingests: which source repo and
-      collection file each one comes from. The loader (phase 1) reads this list.
+      The OpenStax books this project ingests: source repo and collection file per book.
+      The loader reads this list.
     columns:
       - name: book_slug
         description: OpenStax collection slug; the book's natural key.
@@ -11,3 +11,22 @@ seeds:
         data_tests: [not_null]
       - name: collection_file
         data_tests: [unique, not_null]
+
+  - name: exercise_categories
+    description: >
+      Maps where an exercise sits in the CNXML (review section class or note class) to
+      its category, and the order in which the printed book numbers categories within a
+      chapter: conceptual questions, problems, additional problems, challenge problems.
+    columns:
+      - name: exercise_category
+        data_tests: [unique, not_null]
+
+  - name: published_chapter_counts
+    description: >
+      Per-chapter counts from the printed OpenStax PDFs (sections, numbered end-of-chapter
+      exercises, exercises answered in the answer key, Check Your Understanding items),
+      verified against the PDF in an earlier project. Used to reconcile the models with
+      the published books. Counts only; no book content.
+    config:
+      column_types:
+        chapter_number: integer

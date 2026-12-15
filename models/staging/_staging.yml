@@ -1,0 +1,99 @@
+models:
+  - name: stg_books
+    description: One row per book, with license and the source commit it was loaded from.
+    columns:
+      - name: book_slug
+        data_tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('book_registry')
+                field: book_slug
+      - name: license_url
+        data_tests: [not_null]
+
+  - name: stg_chapters
+    columns:
+      - name: chapter_key
+        data_tests: [unique, not_null]
+
+  - name: stg_modules
+    description: >
+      One row per module. Keys combine book and module id; module ids are unique within
+      a repo, while element ids inside modules are unique only per module.
+    columns:
+      - name: module_key
+        data_tests: [unique, not_null]
+      - name: module_role
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [preface, introduction, section, appendix]
+      - name: chapter_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_chapters')
+                field: chapter_key
+
+  - name: stg_exercises
+    columns:
+      - name: exercise_key
+        description: book/module#exercise; exercise ids repeat across modules.
+        data_tests: [unique, not_null]
+      - name: module_key
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_modules')
+                field: module_key
+      - name: note_key
+        description: >
+          book/module#note for exercises inside a note (e.g. Check Your Understanding).
+          Note ids repeat across modules, so counting distinct note_id undercounts; use
+          this key. (The reconciliation test caught exactly that.)
+      - name: exercise_category
+        description: Category from exercise_categories; 'other' flags an unmapped location.
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [conceptual_question, problem, additional_problem, challenge_problem, check_your_understanding]
+
+  - name: stg_figures
+    columns:
+      - name: figure_key
+        data_tests: [unique, not_null]
+
+  - name: stg_glossary_terms
+    columns:
+      - name: definition_key
+        data_tests: [unique, not_null]
+      - name: term_text
+        data_tests: [not_null]
+
+  - name: stg_term_mentions
+    columns:
+      - name: mention_key
+        data_tests: [unique, not_null]
+
+  - name: stg_links
+    columns:
+      - name: link_key
+        data_tests: [unique, not_null]
+      - name: link_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [cross_module, internal, external]
+      - name: target_module_id
+        description: >
+          Target of a cross-module link. Links into other volumes resolve only when those
+          volumes are loaded, so this relationship test warns instead of failing.
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_modules')
+                field: module_id
+              config:
+                severity: warn

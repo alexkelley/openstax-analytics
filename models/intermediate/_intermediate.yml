@@ -1,0 +1,8 @@
+models:
+  - name: int_exercises_numbered
+    description: >
+      Exercises with chapter-wide problem numbers as printed in the book (end-of-chapter
+      exercises only; Check Your Understanding items stay unnumbered).
+    columns:
+      - name: exercise_key
+        data_tests: [unique, not_null]
