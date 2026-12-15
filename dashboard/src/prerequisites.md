@@ -14,21 +14,39 @@ const cross = edges.filter((d) => d.is_cross_book);
 ## Which chapters lean on earlier volumes
 
 Shared concepts between a chapter (column) and the earlier-volume chapter that defined
-them (row). Darker = more shared concepts.
+them (row). Darker = more shared concepts. Both axes list every chapter of all three
+volumes in reading order (labels are volume.chapter); blank areas are chapter pairs with
+no cross-volume link, including all pairs within one volume.
 
 ```js
 const key = (v, c) => `${v}.${String(c).padStart(2, "0")}`;
+const label = (k) => k.replace(/\.0?/, ".");
+// Every chapter, in reading order, with its title for tooltips.
+const chapterTitle = new Map(sections.map((d) => [key(d.volume, d.chapter_number), d.chapter_title]));
+const allChapters = d3.sort(chapterTitle.keys());
 const cells = d3.flatRollup(cross, (v) => d3.sum(v, (d) => d.shared_concepts),
   (d) => key(d.from_volume, d.from_chapter), (d) => key(d.to_volume, d.to_chapter))
   .map(([from, to, value]) => ({from, to, value}));
 display(Plot.plot({
-  height: 520,
-  marginLeft: 60,
+  width: Math.max(640, width),
+  height: Math.max(640, width) - 40,
+  marginLeft: 50,
   marginBottom: 50,
-  x: {label: "Dependent chapter (vol.chapter)", tickRotate: -90},
-  y: {label: "Defining chapter (vol.chapter)"},
+  padding: 0.05,
+  x: {domain: allChapters, label: "Dependent chapter (vol.chapter)", tickRotate: -90, tickFormat: label},
+  y: {domain: allChapters, label: "Defining chapter (vol.chapter)", tickFormat: label},
   color: {scheme: "blues", legend: true, label: "Shared concepts"},
-  marks: [Plot.cell(cells, {x: "to", y: "from", fill: "value", tip: true})]
+  marks: [
+    Plot.frame({stroke: "var(--theme-foreground-faintest)"}),
+    Plot.cell(cells, {
+      x: "to", y: "from", fill: "value",
+      tip: true,
+      channels: {
+        Defines: (d) => `Vol ${label(d.from)} ${chapterTitle.get(d.from)}`,
+        Uses: (d) => `Vol ${label(d.to)} ${chapterTitle.get(d.to)}`
+      }
+    })
+  ]
 }));
 ```
 
@@ -55,10 +73,13 @@ display(Inputs.table(cross.slice(0, 40), {
 
 ```js
 const top = d3.sort(sections, (d) => -d.prerequisite_concepts).slice(0, 20)
-  .map((d) => ({...d, label: `Vol ${d.volume} §${d.section_label} ${d.section_title}`}));
+  .map((d) => {
+    const title = d.section_title.length > 38 ? d.section_title.slice(0, 37) + "…" : d.section_title;
+    return {...d, label: `Vol ${d.volume} §${d.section_label} ${title}`};
+  });
 display(Plot.plot({
   height: 520,
-  marginLeft: 330,
+  marginLeft: 340,
   x: {label: "Prerequisite concept uses", grid: true},
   y: {label: null},
   color: {legend: true, domain: ["Same volume", "Earlier volume"]},
