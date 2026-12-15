@@ -1,0 +1,13 @@
+seeds:
+  - name: books
+    description: >
+      Registry of the OpenStax books this project ingests: which source repo and
+      collection file each one comes from. The loader (phase 1) reads this list.
+    columns:
+      - name: book_slug
+        description: OpenStax collection slug; the book's natural key.
+        data_tests: [unique, not_null]
+      - name: source_repo
+        data_tests: [not_null]
+      - name: collection_file
+        data_tests: [unique, not_null]

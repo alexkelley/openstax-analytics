@@ -1,0 +1,4 @@
+book_slug,title,subject,source_repo,collection_file
+university-physics-volume-1,University Physics Volume 1,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-1.collection.xml
+university-physics-volume-2,University Physics Volume 2,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-2.collection.xml
+university-physics-volume-3,University Physics Volume 3,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-3.collection.xml

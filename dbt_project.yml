@@ -1,0 +1,19 @@
+name: openstax_analytics
+version: "0.1.0"
+profile: openstax_analytics
+
+flags:
+  send_anonymous_usage_stats: false
+
+model-paths: ["models"]
+seed-paths: ["seeds"]
+test-paths: ["tests"]
+
+models:
+  openstax_analytics:
+    staging:
+      +materialized: view
+
+seeds:
+  openstax_analytics:
+    +schema: ref
