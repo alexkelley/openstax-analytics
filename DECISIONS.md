@@ -1,0 +1,115 @@
+# Decision log
+
+This project is built with an AI coding agent (Claude) involved in the design, planning
+and code. This log records the design decisions that changed direction: what was
+decided, why, who proposed it, and what it replaced. Changing direction as we learn is
+how the project is meant to work, so the earlier choices stay here, marked as replaced,
+not erased.
+
+Each entry has a status: **Accepted** (decided, not built yet), **Built** (in the
+code; the commits are listed), or **Superseded** (replaced by a later entry).
+
+---
+
+## 001 — Treat the three volumes as one 44-chapter course
+
+- **Date:** 2026-12-15
+- **Proposed by:** Alex
+- **Status:** Superseded in part by [003](#003--a-course-is-an-ordered-list-of-books)
+  (the single reading order stays; volume as a dimension comes back)
+- **Commits:** `9756cb4`, `212930b`
+
+**Context.** The first design analysed *University Physics* Vols 1–3 as three books.
+Dependencies were measured between books: `prerequisite_concepts_other_books` and
+`cross_book_prerequisite_share`, a "Strongest cross-volume links" table, and dashboard
+cards for each volume.
+
+**Decision.** Read the three volumes as one course. Chapters are numbered 1–44 in
+reading order (`course_chapter_number`: Vol 1 = 1–17, Vol 2 = 18–33, Vol 3 = 34–44).
+Cross-volume metrics became cross-chapter metrics
+(`prerequisite_concepts_earlier_chapters`, `earlier_chapter_prerequisite_share`), and
+sections are labelled by course chapter (37.4 = Vol 3 §6.4).
+
+**Why.** The volumes are one physics sequence, and the question that matters is how
+the course builds on itself. A book boundary is one kind of "earlier", not a different
+kind of dependency. Headline: 86% of prerequisite uses rely on an earlier chapter.
+
+**Looking back.** The decision was made before the users of the analysis had been
+defined (see 002). The single reading order was right. Dropping the volume from the
+labels and metrics turned out to cost the users something (see 003).
+
+---
+
+## 002 — Design the analysis for two users: a student studying on their own and an instructor planning a course
+
+- **Date:** 2026-12-18
+- **Proposed by:** Claude suggested framing the dashboard around one main user; Alex
+  chose two
+- **Status:** Accepted (building it is the next stage, after the current dbt work)
+
+**Context.** The dashboard described the book (prerequisite heatmap, most dependent
+sections, exercise counts) but didn't help anyone make a decision. Each page showed
+numbers without saying who would use them or what for.
+
+**Decision.** Organize the site around two users, each with a landing page and views
+built around their questions:
+
+1. **A student studying on their own, already using OpenStax.** "What should I review
+   before section N.k?" (a ranked list of earlier sections, naming the shared concepts),
+   "How long will it take?", "Which terms might I not know yet?", "Which exercises can
+   I check my answers on?", and later a study plan toward a target chapter.
+2. **An instructor planning a course on OpenStax.** "If my course covers chapters X–Y,
+   what do students need from outside that range?", "Can I skip or reorder chapter N?"
+   (which later chapters depend on it), "How does the workload spread across a term?",
+   "Where do I need to supplement?" (few answered exercises, terms used before they're
+   defined).
+
+Both paths should work for other OpenStax books later, not only *University Physics*.
+
+**Why.** A defined user turns description into decisions. It explains why the project
+is about textbooks. It also gives the AI Q&A layer (roadmap phase 4) its questions and
+its evaluation set.
+
+**Consequences.** Most answers come from the existing marts. New work: views built
+around each question with inputs (pick a section, pick a chapter range); probably a
+transitive-prerequisite model (a recursive CTE for everything a section depends on, not
+only direct links) and a model of prerequisites that come from outside a chosen chapter
+range. New metrics go in the Semantic Layer.
+
+---
+
+## 003 — A course is an ordered list of books
+
+- **Date:** 2026-12-18
+- **Proposed by:** Claude, after Alex asked whether 001 still held under 002's
+  framing; Alex agreed
+- **Status:** Accepted (planned, not built)
+
+**Context.** 002's users think in volumes. A student reading Vol 2 looks for
+"Vol 2 §5.3", not "22.3", and the course-chapter label means nothing in their copy of
+the book. Instructors teach a volume at a time. The volumes match real courses (Vol 1 ≈
+Physics I: mechanics, waves, heat; Vol 2 ≈ Physics II: electricity and magnetism;
+Vol 3 ≈ optics and modern physics). Their first question, "what do my Physics II
+students need from Physics I?", crosses a volume boundary, which 001 had stopped
+measuring.
+
+**Decision.** Keep one reading order for the dependency analysis, and make the volume a
+first-class dimension again:
+
+- **Model:** a course is an ordered list of books. *University Physics* = Vols 1 → 2 →
+  3. A one-book course (e.g. *Anatomy and Physiology*, *Chemistry*) is a course of one
+  book. `seeds/book_registry.csv` already has `book_order`; add the course it belongs
+  to, and calculate each section's position in the course from it, instead of the
+  hard-coded 1–44 mapping.
+- **Labels:** show the printed reference everywhere (book, chapter, section). Use the
+  course position only for ordering and for deciding what "earlier" means.
+- **Metrics:** bring back the cross-volume metrics *alongside* the cross-chapter ones,
+  not instead of them. "From an earlier volume" answers the instructor's Physics I → II
+  question. "From an earlier chapter" still serves the student.
+- **Dashboard:** filter and group by volume. The instructor picks a volume or a chapter
+  range. The student sees which volume each prerequisite comes from.
+- **No site code assumes** "44 chapters" or the *University Physics* volume mapping.
+
+**Why.** It keeps what 001 got right, one dependency graph across the sequence, and
+gives back what the users need: printed references and volume boundaries. It also
+makes adding other OpenStax books mostly a matter of loading the data.

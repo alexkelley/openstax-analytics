@@ -155,6 +155,10 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 3. Metrics layer (Semantic Layer + MetricFlow) and a public dashboard. ✅
 4. AI Q&A over the metrics layer, with an evaluation set.
 
+Next, before phase 4: reorganize the dashboard around two users (a student studying on
+their own, an instructor planning a course) and make the volume a dimension again. Why
+and how: [DECISIONS.md](DECISIONS.md), the project's decision log.
+
 ## Site
 
 - **Dashboard:** https://alexkelley.github.io/openstax-analytics/ (prerequisites,
