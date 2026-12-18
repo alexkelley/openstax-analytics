@@ -87,9 +87,9 @@ range. New metrics go in the Semantic Layer.
 
 **Context.** 002's users think in volumes. A student reading Vol 2 looks for
 "Vol 2 §5.3", not "22.3", and the course-chapter label means nothing in their copy of
-the book. Instructors teach a volume at a time. The volumes match real courses (Vol 1 ≈
-Physics I: mechanics, waves, heat; Vol 2 ≈ Physics II: electricity and magnetism;
-Vol 3 ≈ optics and modern physics). Their first question, "what do my Physics II
+the book. Instructors teach a volume at a time. The volumes match real courses (Vol 1 =
+mechanics, waves and acoustics; Vol 2 = thermodynamics, electricity and magnetism;
+Vol 3 = optics and modern physics, per the books' own unit titles). Their first question, "what do my Physics II
 students need from Physics I?", crosses a volume boundary, which 001 had stopped
 measuring.
 
