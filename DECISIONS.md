@@ -131,7 +131,8 @@ all match the previous version row for row.
 - **Proposed by:** Alex chose the study plan as the student feature and moved this work
   ahead of the rest of the roadmap; Claude proposed limiting the scope to one feature
   per user and writing the criteria before the model
-- **Status:** Accepted (not built)
+- **Status:** Student feature built 2026-12-22 (branch `chapter-study-plan`); instructor
+  feature accepted, not built
 
 **Context.** 002 listed about ten questions for two users, too many to build at once.
 Claude first suggested a narrower student feature: what to review before one section.

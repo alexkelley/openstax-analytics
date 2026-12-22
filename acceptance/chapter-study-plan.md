@@ -1,6 +1,6 @@
 # Chapter study plan
 
-**Status:** Criteria agreed 2026-12-22 (Alex). Built, except the test for CSP-4.
+**Status:** Criteria agreed 2026-12-22 (Alex). Built.
 
 **Models:** `mart_chapter_study_plan`, `mart_chapter_prerequisite_terms`,
 `mart_chapter_terms_used_later`. **Page:** `dashboard/src/study-plan.md`.
@@ -20,7 +20,7 @@ of 2026-12-22.
 | CSP-1 | A student can select any chapter in the course and get a plan. | It has a plan, as do the other 43 chapters | `csp_01_one_plan_per_chapter` |
 | CSP-2 | The plan shows a rough time to read the whole chapter, and says it doesn't include exercises. | About 71 minutes | `csp_02_reading_time`; wording on the page: manual review |
 | CSP-3 | The plan lists up to 10 key terms from earlier chapters that this chapter relies on. Terms used often here but not throughout the course come first, and each shows where it was taught. If there are none, it says so. | 10 of 51 candidates: "voltage" and "circuit" are in, "law" and "second" are out | `csp_03_terms_to_review_first`; message on the page: manual review |
-| CSP-4 | The plan shows how many end-of-chapter exercises have answers in the answer key, out of the total. | 50 of 99 | To be written |
+| CSP-4 | The plan shows how many end-of-chapter exercises have answers in the answer key, out of the total. | 50 of 99 | `csp_04_exercise_counts` |
 | CSP-5 | The plan lists up to 10 key terms taught in this chapter that later chapters rely on, those used in the most later chapters first. Ties go to the term used more in those chapters. If there are none, it says so. | 7 terms, "potential difference" first | `csp_05_terms_worth_learning_well`; message on the page: manual review |
 
 "Key term" means a term in a chapter's Key Terms list.
