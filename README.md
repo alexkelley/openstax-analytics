@@ -17,7 +17,7 @@ term used before the course defines it? How does exercise coverage vary by chapt
 **Status:** phase 3 done: a Semantic Layer of 15 metrics, queried with MetricFlow, feeds
 a public [dashboard](https://alexkelley.github.io/openstax-analytics/). Underneath: marts for
 sections, concepts, exercises and a prerequisite graph across University Physics Vols 1–3,
-90 tests (unit tests, reconciliation with the printed books, strict SQL type-checking)
+101 tests (acceptance and unit tests, reconciliation with the printed books, strict SQL type-checking)
 and column-level lineage in the docs. See the roadmap below.
 
 ## How it works
@@ -39,6 +39,8 @@ marts     dim_books, dim_chapters, dim_sections, dim_concepts
           fct_exercises, fct_concept_usage
           mart_section_prerequisites   section → later section, weighted by shared concepts
           mart_section_metrics         size, practice and dependency per section
+          mart_chapter_study_plan      reading time and practice per chapter
+          mart_chapter_prerequisite_terms, mart_chapter_terms_used_later   its term lists
 tests     keys, relationships, accepted values, unit tests of the ordering and usage rules, a
           reconciliation test against the printed books, and warning-level signals
 metrics   Semantic Layer on mart_section_metrics: 15 metrics (simple, ratio, derived)
@@ -156,15 +158,16 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 3. Metrics layer (Semantic Layer + MetricFlow) and a public dashboard. ✅
 4. AI Q&A over the metrics layer, with an evaluation set.
 
-Next, before phase 4: one feature for each of two users, starting with a chapter study plan
-for a student studying on their own, then an instructor planning a course. What each has to
-do is agreed first, in [acceptance/](acceptance/). Why:
+Before phase 4: one feature for each of two users. The
+[chapter study plan](https://alexkelley.github.io/openstax-analytics/study-plan), for a student
+studying on their own, is built. ✅ Next is a view for an instructor planning a course. What each
+has to do is agreed first, in [acceptance/](acceptance/). Why:
 [DECISIONS.md](DECISIONS.md), the project's decision log.
 
 ## Site
 
-- **Dashboard:** https://alexkelley.github.io/openstax-analytics/ (prerequisites,
-  concepts, exercises, method). [Observable Framework](https://observablehq.com/framework/)
+- **Dashboard:** https://alexkelley.github.io/openstax-analytics/ (chapter study plan,
+  prerequisites, concepts, exercises, method). [Observable Framework](https://observablehq.com/framework/)
   static site, source in `dashboard/`.
 - **dbt docs:** https://alexkelley.github.io/openstax-analytics/docs/ (lineage graph with
   column-level lineage, model and column docs, tests).

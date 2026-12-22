@@ -55,6 +55,27 @@ QUERIES = {
         ) b using (concept_key)
         where c.course_slug = '{course}'
         order by c.sections_using desc, c.term_display""",
+    "study_plans": """
+        select chapter_key, chapter_reference, chapter_title, reading_minutes,
+               end_of_chapter_exercises, answered_exercises,
+               prerequisite_terms_listed, terms_used_later_listed
+        from main.mart_chapter_study_plan
+        where course_slug = '{course}'
+        order by course_chapter_number""",
+    "study_plan_terms": """
+        select t.*
+        from (
+            select chapter_key, 'review_first' as list, term_rank, term, taught_in,
+                   taught_in_title, mentions, null as later_chapters_using
+            from main.mart_chapter_prerequisite_terms
+            union all
+            select chapter_key, 'learn_well', term_rank, term, taught_in,
+                   taught_in_title, null, later_chapters_using
+            from main.mart_chapter_terms_used_later
+        ) t
+        join main.dim_chapters c using (chapter_key)
+        where c.course_slug = '{course}'
+        order by c.course_chapter_number, t.list desc, t.term_rank""",
 }
 
 

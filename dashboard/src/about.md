@@ -7,7 +7,8 @@
    parses the CNXML collections and modules, and writes raw tables.
 2. **Model:** dbt v2 on DuckDB: staging → intermediate → marts (sections, concepts,
    exercises, concept usage, prerequisite graph). Full lineage in the [dbt docs](./docs/).
-3. **Test:** 90 tests, including unit tests of the ordering and usage rules and a reconciliation of
+3. **Test:** 101 tests, including acceptance tests for the chapter study plan, unit tests of the
+   ordering and usage rules, and a reconciliation of
    every chapter with the printed books (sections, exercises, answers, Check Your
    Understanding items), plus strict SQL type-checking.
 4. **Metrics:** defined once in dbt's Semantic Layer and queried with MetricFlow; this

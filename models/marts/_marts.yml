@@ -240,6 +240,52 @@ models:
           - name: sections
             alias: section_count
 
+  - name: mart_chapter_study_plan
+    description: >
+      One row per chapter: the study plan for a student about to start it. Criteria
+      CSP-1 to CSP-5 in acceptance/chapter-study-plan.md; tests in tests/acceptance/.
+    columns:
+      - name: chapter_key
+        data_tests: [unique, not_null]
+      - name: reading_minutes
+        description: Time to read the chapter at 238 words per minute. Excludes exercises and summaries (CSP-2).
+      - name: end_of_chapter_exercises
+        description: Numbered exercises at the end of the chapter (CSP-4).
+      - name: answered_exercises
+        description: Of those, how many the book's answer key answers (CSP-4).
+      - name: prerequisite_terms_listed
+        description: Terms in mart_chapter_prerequisite_terms; 0 means nothing to review (CSP-3).
+      - name: terms_used_later_listed
+        description: Terms in mart_chapter_terms_used_later; 0 means no later chapter relies on this one (CSP-5).
+
+  - name: mart_chapter_prerequisite_terms
+    description: >
+      Up to 10 key terms from earlier chapters that a chapter relies on, most useful
+      first (CSP-3).
+    columns:
+      - name: chapter_term_key
+        data_tests: [unique, not_null]
+      - name: term_rank
+        description: 1 = review first. Favors terms used often here but in few chapters.
+      - name: taught_in
+        description: Printed reference of the section that first defines the term.
+      - name: mentions
+        description: Times this chapter uses the term.
+      - name: chapters_using
+        description: Chapters of the course that use the term at all.
+
+  - name: mart_chapter_terms_used_later
+    description: >
+      Up to 10 key terms taught in a chapter that later chapters rely on, those used in
+      the most later chapters first (CSP-5).
+    columns:
+      - name: chapter_term_key
+        data_tests: [unique, not_null]
+      - name: term_rank
+        description: 1 = used in the most later chapters; ties go to more later mentions.
+      - name: later_chapters_using
+        description: Later chapters that use the term.
+
 unit_tests:
   - name: usage_relation_follows_reading_order
     description: >

@@ -92,6 +92,6 @@ display(Plot.plot({
 
 </div>
 
-Pages: [Prerequisites](./prerequisites) · [Concepts](./concepts) ·
+Pages: [Chapter study plan](./study-plan) · [Prerequisites](./prerequisites) · [Concepts](./concepts) ·
 [Exercises](./exercises) · [Method & metrics](./about) ·
 [dbt docs](./docs/) · [Source on GitHub](https://github.com/alexkelley/openstax-analytics)

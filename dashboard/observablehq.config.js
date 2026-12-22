@@ -3,6 +3,7 @@ export default {
   root: "src",
   output: "dist",
   pages: [
+    {name: "Chapter study plan", path: "/study-plan"},
     {name: "Prerequisites", path: "/prerequisites"},
     {name: "Concepts", path: "/concepts"},
     {name: "Exercises", path: "/exercises"},
