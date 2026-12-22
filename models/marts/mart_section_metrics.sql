@@ -22,20 +22,24 @@ concepts as (
         count(*) filter (where usage_relation = 'defining')          as concepts_defined,
         count(*) filter (where usage_relation = 'after_definition')  as prerequisite_concepts,
         count(*) filter (where usage_relation = 'after_definition' and is_cross_chapter) as prerequisite_concepts_earlier_chapters,
+        count(*) filter (where usage_relation = 'after_definition' and is_cross_book) as prerequisite_concepts_earlier_volumes,
         count(*) filter (where usage_relation = 'before_definition') as concepts_used_before_definition
     from {{ ref('fct_concept_usage') }}
     group by 1
 )
 select
     s.section_key,
+    s.course_slug,
     s.book_slug,
+    s.volume_label,
     s.chapter_key,
     s.chapter_number,
     s.course_chapter_number,
     s.module_role,
     s.section_label,
+    s.section_reference,
     s.section_title,
-    s.global_ordinal,
+    s.course_position,
     s.body_word_count,
     s.reading_minutes,
     coalesce(e.end_of_chapter_exercises, 0)       as end_of_chapter_exercises,
@@ -45,6 +49,7 @@ select
     coalesce(c.concepts_defined, 0)               as concepts_defined,
     coalesce(c.prerequisite_concepts, 0)          as prerequisite_concepts,
     coalesce(c.prerequisite_concepts_earlier_chapters, 0) as prerequisite_concepts_earlier_chapters,
+    coalesce(c.prerequisite_concepts_earlier_volumes, 0) as prerequisite_concepts_earlier_volumes,
     coalesce(c.concepts_used_before_definition, 0) as concepts_used_before_definition,
     b.source_commit_date                        as as_of_date
 from sections s

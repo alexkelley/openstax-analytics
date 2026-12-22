@@ -1,15 +1,39 @@
 seeds:
+  - name: courses
+    description: >
+      A course is an ordered list of books, read as one sequence. A book used on its own is
+      a course of one book.
+    columns:
+      - name: course_slug
+        data_tests: [unique, not_null]
+      - name: course_title
+        data_tests: [not_null]
+
   - name: book_registry
     description: >
       The OpenStax books this project ingests: source repo and collection file per book.
-      The loader reads this list.
+      The loader reads this list. To add a book, add a row here and, for a new course, a
+      row in courses.
+    data_tests:
+      - unique_together:
+          arguments: {columns: [course_slug, book_order]}
     columns:
+      - name: course_slug
+        description: The course the book belongs to.
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('courses'), field: course_slug}
       - name: book_slug
         description: OpenStax collection slug; the book's natural key.
         data_tests: [unique, not_null]
       - name: book_order
-        description: Reading order across books (volume number); drives cross-book ordering.
-        data_tests: [unique, not_null]
+        description: The book's place in its course's reading order, from 1.
+        data_tests: [not_null]
+      - name: volume_label
+        description: >
+          How the book is named in references, e.g. "Vol 2". Empty for a one-book course,
+          where the chapter and section number are enough.
       - name: source_repo
         data_tests: [not_null]
       - name: collection_file

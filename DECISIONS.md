@@ -84,7 +84,7 @@ range. New metrics go in the Semantic Layer.
 - **Date:** 2026-12-18
 - **Proposed by:** Claude, after Alex asked whether 001 still held under 002's
   framing; Alex agreed
-- **Status:** Accepted (planned, not built)
+- **Status:** Built 2026-12-22 (branch `course-as-ordered-books`)
 
 **Context.** 002's users think in volumes. A student reading Vol 2 looks for
 "Vol 2 §5.3", not "22.3", and the course-chapter label means nothing in their copy of
@@ -114,6 +114,14 @@ first-class dimension again:
 **Why.** It keeps what 001 got right, one dependency graph across the sequence, and
 gives back what the users need: printed references and volume boundaries. It also
 makes adding other OpenStax books mostly a matter of loading the data.
+
+**As built.** `seeds/courses.csv` lists the courses, and `book_registry.csv` gives each
+book its course, its order and its volume label. Two things weren't in the plan. Concepts
+are now shared only within a course: before, the same word in two unrelated books would
+have become one concept. And the site shows one course at a time (`COURSE` in the export
+scripts); picking a course on the page can wait until a second one is loaded. The results
+for *University Physics* didn't change: sections, concepts, uses and prerequisite links
+all match the previous version row for row.
 
 ---
 

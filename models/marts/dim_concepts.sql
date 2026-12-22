@@ -1,5 +1,6 @@
 select
     c.concept_key,
+    c.course_slug,
     c.term_normalized,
     c.term_display,
     c.match_term,

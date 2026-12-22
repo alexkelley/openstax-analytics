@@ -8,20 +8,27 @@ models:
         data_tests: [unique, not_null]
 
   - name: int_sections_ordered
-    description: Chapter introductions and sections with reading-order ordinals per book and overall.
+    description: Chapter introductions and sections with their position in the book and in the course.
+    data_tests:
+      - unique_together:
+          arguments: {columns: [course_slug, course_position]}
     columns:
       - name: section_key
         data_tests: [unique, not_null]
-      - name: global_ordinal
-        data_tests: [unique, not_null]
+      - name: course_position
+        description: Reading position in the course, from 1. For ordering, not for display.
+        data_tests: [not_null]
 
   - name: int_concepts
-    description: One row per concept (normalized glossary term) with its first defining section.
+    description: One row per course and concept (normalized glossary term) with its first defining section.
+    data_tests:
+      - unique_together:
+          arguments: {columns: [course_slug, term_normalized]}
     columns:
       - name: concept_key
         data_tests: [unique, not_null]
       - name: term_normalized
-        data_tests: [unique, not_null]
+        data_tests: [not_null]
 
   - name: int_concept_usage
     description: Concept × section pairs where the section's body text uses the term.
@@ -32,3 +39,49 @@ models:
               arguments:
                 to: ref('int_concepts')
                 field: concept_key
+
+unit_tests:
+  - name: reading_order_is_per_course
+    description: >
+      Chapters are numbered through a course's books in book_order, not in the order the
+      books were loaded, and numbering starts again at 1 in another course.
+    model: int_sections_ordered
+    given:
+      - input: ref('book_registry')
+        rows:
+          - {book_slug: phys-2, course_slug: physics, book_order: 2, volume_label: Vol 2}
+          - {book_slug: phys-1, course_slug: physics, book_order: 1, volume_label: Vol 1}
+          - {book_slug: anatomy, course_slug: anatomy, book_order: 1, volume_label: null}
+      - input: ref('stg_modules')
+        rows:
+          - {module_key: p2s1, book_slug: phys-2, module_role: section, chapter_key: phys-2/ch1, chapter_number: 1, position_in_chapter: 1}
+          - {module_key: p1s1, book_slug: phys-1, module_role: section, chapter_key: phys-1/ch1, chapter_number: 1, position_in_chapter: 1}
+          - {module_key: p1s2, book_slug: phys-1, module_role: section, chapter_key: phys-1/ch2, chapter_number: 2, position_in_chapter: 1}
+          - {module_key: a1s1, book_slug: anatomy, module_role: section, chapter_key: anatomy/ch1, chapter_number: 1, position_in_chapter: 1}
+    expect:
+      rows:
+        - {section_key: p1s1, course_chapter_number: 1, course_position: 1}
+        - {section_key: p1s2, course_chapter_number: 2, course_position: 2}
+        - {section_key: p2s1, course_chapter_number: 3, course_position: 3}
+        - {section_key: a1s1, course_chapter_number: 1, course_position: 1}
+
+  - name: concepts_are_shared_within_a_course_only
+    description: >
+      A term defined in two books of a course is one concept, homed at the first
+      definition. The same term in another course is a separate concept.
+    model: int_concepts
+    given:
+      - input: ref('stg_glossary_terms')
+        rows:
+          - {definition_key: d1, module_key: p1s1, book_slug: phys-1, term_normalized: force, term_text: force}
+          - {definition_key: d2, module_key: p2s1, book_slug: phys-2, term_normalized: force, term_text: force}
+          - {definition_key: d3, module_key: a1s1, book_slug: anatomy, term_normalized: force, term_text: force}
+      - input: ref('int_sections_ordered')
+        rows:
+          - {section_key: p1s1, course_slug: physics, course_position: 1}
+          - {section_key: p2s1, course_slug: physics, course_position: 3}
+          - {section_key: a1s1, course_slug: anatomy, course_position: 1}
+    expect:
+      rows:
+        - {course_slug: physics, defining_section_key: p1s1, definition_count: 2, books_defining: 2}
+        - {course_slug: anatomy, defining_section_key: a1s1, definition_count: 1, books_defining: 1}

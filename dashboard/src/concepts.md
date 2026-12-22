@@ -1,16 +1,11 @@
 # Concepts
 
-A **concept** is a glossary term, homed at its first definition in the course (the three
+A **concept** is a glossary term, homed at its first definition in the course (its
 volumes read in order). When a later volume defines the same term again ("kinetic energy"
-in Vol 1 and Vol 2), it stays one concept. Sections are labelled by course chapter
-(37.4 = Vol 3 §6.4). Data: `dim_concepts`, `fct_concept_usage`.
+in Vol 1 and Vol 2), it stays one concept. Data: `dim_concepts`, `fct_concept_usage`.
 
 ```js
-import {courseSection, printedSection} from "./components/load.js";
-const concepts = (await FileAttachment("data/concepts.csv").csv({typed: true}))
-  .map((d) => ({...d,
-    defined_in: courseSection(d.defined_in_course_chapter, d.defined_in_section),
-    printed: printedSection(d.defined_in_volume, d.defined_in_chapter, d.defined_in_section)}));
+const concepts = await FileAttachment("data/concepts.csv").csv({typed: true});
 ```
 
 <div class="card">
@@ -31,7 +26,7 @@ display(Plot.plot({
   marks: [
     Plot.barX(early, {y: "term", x: "sections_before_definition", sort: {y: "-x"},
       fill: "var(--theme-foreground-focus)",
-      tip: true, channels: {"Defined in §": "defined_in", "In the books": "printed"}}),
+      tip: true, channels: {"Defined in": "defined_in"}}),
     Plot.ruleX([0])
   ]
 }));
@@ -49,8 +44,8 @@ const search = view(Inputs.search(concepts, {placeholder: "Search concepts…"})
 
 ```js
 display(Inputs.table(search, {
-  columns: ["term", "defined_in", "defined_in_title", "printed", "sections_using", "sections_before_definition"],
-  header: {term: "Concept", defined_in: "Defined in §", defined_in_title: "Section", printed: "In the books", sections_using: "Sections using", sections_before_definition: "Used before definition"},
+  columns: ["term", "defined_in", "defined_in_title", "sections_using", "sections_before_definition"],
+  header: {term: "Concept", defined_in: "Defined in", defined_in_title: "Section", sections_using: "Sections using", sections_before_definition: "Used before definition"},
   rows: 20
 }));
 ```
