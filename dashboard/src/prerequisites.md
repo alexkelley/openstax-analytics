@@ -1,12 +1,11 @@
 # Prerequisites
 
 A section **depends on** an earlier section when it uses concepts first defined there.
-Edge weight is the number of shared concepts. The three volumes are read as one course,
-chapters 1–44; sections are labelled by course chapter (37.4 = Vol 3 §6.4), with the
-printed reference in tooltips. Data: `mart_section_prerequisites`.
+Edge weight is the number of shared concepts. The volumes are read in order as one course,
+so a section can depend on an earlier volume. Data: `mart_section_prerequisites`.
 
 ```js
-import {chapterIndex, chapterName, courseSection, printedSection, shorten} from "./components/load.js";
+import {bySource, chapterIndex, chapterName, prerequisiteSources, shorten, volumesOf} from "./components/load.js";
 const edges = await FileAttachment("data/prerequisites.csv").csv({typed: true});
 const sections = await FileAttachment("data/sections.csv").csv({typed: true});
 const index = chapterIndex(sections);
@@ -33,11 +32,11 @@ const pickedPairs = d3.groups(picked, (d) => `${d.fromCh}>${d.toCh}`)
 display(Plot.plot({
   width: Math.max(640, width),
   height: Math.max(640, width) - 40,
-  marginLeft: 40,
-  marginBottom: 45,
+  marginLeft: 75,
+  marginBottom: 75,
   padding: 0.05,
-  x: {domain, label: "Dependent chapter", tickRotate: -90},
-  y: {domain, label: "Defining chapter"},
+  x: {domain, tickFormat: (n) => index.get(n).reference, label: "Dependent chapter", tickRotate: -90},
+  y: {domain, tickFormat: (n) => index.get(n).reference, label: "Defining chapter"},
   color: {type: "sqrt", scheme: "blues", legend: true, label: "Shared concepts"},
   marks: [
     Plot.frame({stroke: "var(--theme-foreground-faintest)"}),
@@ -60,22 +59,29 @@ display(Plot.plot({
 ## Strongest links between chapters
 
 Section pairs in different chapters, by number of shared concepts. Tick a row to outline
-its chapter pair on the heatmap above.
+its chapter pair on the heatmap above. The volume picked here also filters **Most dependent
+sections**.
 
 ```js
-const strongest = crossChapter.slice(0, 40).map((d) => ({
+const volumes = volumesOf(index);
+const volume = view(Inputs.select([null, ...volumes], {
+  label: "Sections in", format: (v) => v ?? "All volumes", disabled: volumes.length < 2}));
+```
+
+```js
+const strongest = crossChapter.filter((d) => volume === null || d.to_volume === volume).slice(0, 40).map((d) => ({
   fromCh: d.from_course_chapter, toCh: d.to_course_chapter,
-  from: courseSection(d.from_course_chapter, d.from_section), from_title: d.from_title,
-  to: courseSection(d.to_course_chapter, d.to_section), to_title: d.to_title,
+  from: d.from_section, from_title: d.from_title,
+  to: d.to_section, to_title: d.to_title,
   gap: d.to_course_chapter - d.from_course_chapter,
-  shared_concepts: d.shared_concepts, concepts: d.concepts,
-  printed: `${printedSection(d.from_volume, d.from_chapter, d.from_section)} → ${printedSection(d.to_volume, d.to_chapter, d.to_section)}`
+  shared_concepts: d.shared_concepts, concepts: d.concepts
 }));
 const picked = view(Inputs.table(strongest, {
-  columns: ["from", "from_title", "to", "to_title", "gap", "shared_concepts", "concepts", "printed"],
-  header: {from: "From §", from_title: "Defines", to: "To §", to_title: "Uses", gap: "Chapters apart", shared_concepts: "Shared", concepts: "Concepts", printed: "In the books"},
-  width: {from: 60, from_title: 200, to: 60, to_title: 200, gap: 80, shared_concepts: 60, concepts: 320, printed: 200},
+  columns: ["from", "from_title", "to", "to_title", "gap", "shared_concepts", "concepts"],
+  header: {from: "From §", from_title: "Defines", to: "To §", to_title: "Uses", gap: "Chapters apart", shared_concepts: "Shared", concepts: "Concepts"},
+  width: {from: 100, from_title: 200, to: 100, to_title: 200, gap: 80, shared_concepts: 60, concepts: 320},
   layout: "auto",
+  required: false, // nothing ticked = nothing outlined
   rows: 15
 }));
 ```
@@ -87,21 +93,17 @@ const picked = view(Inputs.table(strongest, {
 ## Most dependent sections
 
 ```js
-const top = d3.sort(sections, (d) => -d.prerequisite_concepts).slice(0, 20)
-  .map((d) => ({...d,
-    label: `§${courseSection(d.course_chapter, d.section_number)} ${shorten(d.section_title)}`,
-    printed: printedSection(d.volume, d.chapter_number, d.section_number)}));
+const top = d3.sort(sections.filter((d) => volume === null || d.volume === volume), (d) => -d.prerequisite_concepts)
+  .slice(0, 20)
+  .map((d) => ({...d, label: `${d.section_reference} ${shorten(d.section_title)}`}));
 display(Plot.plot({
   height: 520,
-  marginLeft: 300,
+  marginLeft: 330,
   x: {label: "Prerequisite concept uses", grid: true},
   y: {label: null},
-  color: {legend: true, domain: ["Same chapter", "Earlier chapters"]},
+  color: {legend: true, domain: prerequisiteSources},
   marks: [
-    Plot.barX(top.flatMap((d) => [
-      {label: d.label, printed: d.printed, source: "Same chapter", value: d.prerequisite_concepts - d.prerequisite_concepts_earlier_chapters},
-      {label: d.label, printed: d.printed, source: "Earlier chapters", value: d.prerequisite_concepts_earlier_chapters}
-    ]), {y: "label", x: "value", fill: "source", sort: {y: "-x"}, tip: true, channels: {"In the books": "printed"}}),
+    Plot.barX(bySource(top), {y: "label", x: "value", fill: "source", sort: {y: "-x"}, tip: true}),
     Plot.ruleX([0])
   ]
 }));

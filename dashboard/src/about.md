@@ -7,24 +7,22 @@
    parses the CNXML collections and modules, and writes raw tables.
 2. **Model:** dbt v2 on DuckDB: staging → intermediate → marts (sections, concepts,
    exercises, concept usage, prerequisite graph). Full lineage in the [dbt docs](./docs/).
-3. **Test:** 105 checks, including a unit test of the usage rules and a reconciliation of
+3. **Test:** 90 tests, including unit tests of the ordering and usage rules and a reconciliation of
    every chapter with the printed books (sections, exercises, answers, Check Your
    Understanding items), plus strict SQL type-checking.
 4. **Metrics:** defined once in dbt's Semantic Layer and queried with MetricFlow; this
    site's headline numbers are those query results.
 
-## One course
+## A course is an ordered list of books
 
-The three volumes are treated as a single course. Chapters are numbered 1–44 in reading
-order (Vol 1 = 1–17, Vol 2 = 18–33, Vol 3 = 34–44; `dim_chapters.course_chapter_number`),
-and sections by course chapter (37.4 = Vol 3 §6.4). "Before" and "after" follow that one
-reading order, so a Vol 3 section can rely on a Vol 1 definition. The printed volume and
-section numbers stay in the data and in tooltips.
+A course is an ordered list of books. Here it's *University Physics* Vols 1 → 2 → 3.
+"Before" and "after" follow that one reading order, so a Vol 3 section can rely on a Vol 1
+definition. Labels always use the printed reference ("Vol 2 §10.3"); the position in the
+course is only used for ordering.
 
 ## Metrics
 
-Metrics are queried for the whole course and per course chapter
-(`section__course_chapter_number`).
+Metrics are queried for the whole course and per chapter, in course order.
 
 | Metric | Definition |
 |---|---|
@@ -38,6 +36,8 @@ Metrics are queried for the whole course and per course chapter
 | `prerequisite_concepts` | Concept uses relying on a definition from an earlier section |
 | `prerequisite_concepts_earlier_chapters` | …where that definition is in an earlier chapter |
 | `earlier_chapter_prerequisite_share` | earlier-chapter ÷ all prerequisite uses (ratio) |
+| `prerequisite_concepts_earlier_volumes` | …where that definition is in an earlier volume |
+| `earlier_volume_prerequisite_share` | earlier-volume ÷ all prerequisite uses (ratio) |
 | `concepts_used_before_definition` | Concept uses that come before the first definition |
 
 ## How concepts are matched

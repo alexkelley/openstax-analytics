@@ -5,7 +5,8 @@
 --   before_definition  used before the book defines it (informal use, or a
 --                      prerequisite the reader meets early)
 -- is_cross_chapter: the use is in a different chapter from the definition (for an
--- after_definition use, an earlier chapter of the course).
+-- after_definition use, an earlier chapter of the course). is_cross_book: likewise for
+-- the volume.
 with usage as (
     select * from {{ ref('int_concept_usage') }}
 ),
@@ -25,7 +26,7 @@ select
     u.mention_count,
     case
         when u.section_key = c.defining_section_key then 'defining'
-        when s.global_ordinal > c.defining_global_ordinal then 'after_definition'
+        when s.course_position > c.defining_course_position then 'after_definition'
         else 'before_definition'
     end                                           as usage_relation,
     s.chapter_key <> d.chapter_key                as is_cross_chapter,
