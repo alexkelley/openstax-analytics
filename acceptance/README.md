@@ -6,7 +6,7 @@ say what it has to do. The dbt tests prove that it does.
 
 | Feature | User | IDs | Status |
 |---|---|---|---|
-| [Chapter study plan](chapter-study-plan.md) | Student studying alone | `CSP-n` | Drafting |
+| [Chapter study plan](chapter-study-plan.md) | Student studying alone | `CSP-n` | Criteria agreed, not built |
 
 ## How it works
 
