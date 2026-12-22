@@ -45,7 +45,8 @@ labels and metrics turned out to cost the users something (see 003).
 - **Date:** 2026-12-18
 - **Proposed by:** Claude suggested framing the dashboard around one main user; Alex
   chose two
-- **Status:** Accepted (building it is the next stage, after the current dbt work)
+- **Status:** Accepted; scope narrowed by
+  [004](#004--build-one-feature-per-user-starting-with-a-chapter-study-plan-and-write-its-acceptance-criteria-first)
 
 **Context.** The dashboard described the book (prerequisite heatmap, most dependent
 sections, exercise counts) but didn't help anyone make a decision. Each page showed
@@ -113,3 +114,46 @@ first-class dimension again:
 **Why.** It keeps what 001 got right, one dependency graph across the sequence, and
 gives back what the users need: printed references and volume boundaries. It also
 makes adding other OpenStax books mostly a matter of loading the data.
+
+---
+
+## 004 — Build one feature per user, starting with a chapter study plan, and write its acceptance criteria first
+
+- **Date:** 2026-12-22
+- **Proposed by:** Alex chose the study plan as the student feature and moved this work
+  ahead of the rest of the roadmap; Claude proposed limiting the scope to one feature
+  per user and writing the criteria before the model
+- **Status:** Accepted (not built)
+
+**Context.** 002 listed about ten questions for two users, too many to build at once.
+Claude first suggested a narrower student feature: what to review before one section.
+Alex chose the chapter instead, because "what's my study plan for this chapter?" is the
+question a student really asks.
+
+The current data can't answer it well yet. For Vol 2 Chapter 10 (Direct-Current
+Circuits), the chapter takes about 71 minutes to read. The prerequisite graph links it
+to 33 sections in other chapters, about 6.5 hours of reading, and 23 of those share only
+one concept with it. Some links are a different sense of the same word: "node" connects
+Kirchhoff's rules to standing waves.
+
+**Decision.**
+
+- **Student (first):** "What's my study plan for this chapter?" Which parts go into the
+  plan is settled by its acceptance criteria. Candidates: what to review first, the
+  sections in order with reading time, terms to look up, and exercises with answers to
+  check against.
+- **Instructor (second):** "If I teach chapters X–Y, what do students need from outside
+  them?"
+- **Foundation for both:** the course model and printed references from 003.
+- **Criteria first:** each feature starts with a file in [`acceptance/`](acceptance/),
+  written in plain English and committed before the model. Each criterion has an ID,
+  and the dbt tests that prove it carry that ID.
+- **Not now:** a plan that spans several chapters, scheduling by date, skipping or
+  reordering chapters, workload across a term, and other books.
+- **Dropped from 002:** the model of everything a section depends on, directly or
+  indirectly. Following every link gives a median of about 80 sections, too many to
+  act on.
+
+**Why.** Every existing check passes on this data, and a 33-section review list still
+wouldn't help a student. The missing piece is an agreed definition of a good plan, and
+that has to come before the SQL.
