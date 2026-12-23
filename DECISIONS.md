@@ -204,3 +204,31 @@ are more specific.
 
 **Consequences.** Another course needs its own topic list. The chapter-range question from
 004 may return as a second step: what students need before a topic's chapters.
+
+---
+
+## 006 — The two users differ in how they move through the book
+
+- **Date:** 2026-12-23
+- **Proposed by:** Alex
+- **Status:** Accepted; guides the instructor feature and the website
+
+**Context.** 002 named two users but didn't say what makes their needs different. Without
+that, both sets of pages could end up showing the same thing.
+
+**Decision.**
+
+| | Student | Instructor |
+|---|---|---|
+| **Committed to** | Reading the whole text, in order | Teaching topics from the OpenStax text |
+| **Moves through it** | Chapter by chapter | Wherever a topic is covered |
+| **Wants** | To save time and focus on the concepts that carry over from earlier chapters and on to later ones | To find where a topic is covered |
+| **Starts from** | A chapter | A topic |
+
+**Why.** This is a choice, not a finding: some students skip around, and some instructors
+teach straight through. Drawing the line here lets one data source answer two different
+questions, so the site can tell two stories.
+
+**Consequences.** The study plan (004) already fits the student: terms to review first are
+what carries over, and terms used later are what carries on. The instructor's results are
+ordered by relevance to the topic, not by reading order.
