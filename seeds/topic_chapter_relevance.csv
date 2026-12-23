@@ -1,0 +1,136 @@
+topic_slug,book_slug,chapter_number,rating,reason,reviewed_by,rated_at_commit
+conservation-of-energy,university-physics-volume-1,8,relevant,Teaches potential energy and conservation of energy,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-1,10,relevant,Energy conservation with rotational kinetic energy,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-1,11,partly,Energy conservation applied to rolling,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-1,13,relevant,Gravitational potential energy and total energy of orbits,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-1,15,relevant,Energy exchange in simple harmonic motion,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-1,16,partly,Energy carried by a wave,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-2,3,relevant,The first law is energy conservation with heat,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-2,7,relevant,Electric potential energy and conservation of energy for charges,,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-3,7,not,"Uses turning points and potentials, but not to teach energy conservation",,12ebc76dc68a2026b8f6a7b876234d438568836d
+conservation-of-energy,university-physics-volume-3,9,not,Potential energy difference in a p-n junction only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,7,partly,"Potential difference and batteries, needed before circuits",,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,8,relevant,Capacitors in series and parallel,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,9,relevant,"Current, resistance, Ohm's law and electrical power",,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,10,relevant,Teaches DC circuits,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,11,not,A voltmeter measures the Hall voltage; no circuits,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,13,partly,Induced emf drives current in a circuit,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,14,relevant,RL circuits solved with Kirchhoff's loop rule,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,15,partly,Circuit rules carried over to alternating current,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-2,16,not,An RC circuit is used to introduce displacement current,,12ebc76dc68a2026b8f6a7b876234d438568836d
+dc-circuits,university-physics-volume-3,6,not,A voltmeter appears in the photoelectric experiment,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,7,relevant,Teaches electric potential,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,8,relevant,Capacitors store charge at a potential difference,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,9,relevant,Ohm's law relates voltage and current,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,10,relevant,Voltage around a circuit; emf,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,13,partly,Induced emf and how it differs from a potential difference,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,14,partly,Voltages across inductors,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-2,15,partly,Alternating voltages in circuits,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-3,7,not,"Potential barriers in tunneling, a different use of the idea",,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-3,9,partly,Voltage across a semiconductor junction,,12ebc76dc68a2026b8f6a7b876234d438568836d
+electric-potential,university-physics-volume-3,11,partly,Accelerators use voltage to give particles energy,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,3,not,Only says friction is ignored in free fall,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,5,partly,"Friction is one of the forces in free-body diagrams, before it is taught",,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,6,relevant,"Teaches static and kinetic friction, and drag",,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,7,relevant,Work done by kinetic and static friction,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,9,not,Named only as an example of an external force,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,10,not,Mentioned only as a small energy loss,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,11,relevant,Rolling with and without slipping depends on friction,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,12,partly,The leaning ladder problems need static friction,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,14,partly,Viscosity is friction within a fluid,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-2,3,not,One remark about friction reducing the work done,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-1,1,not,No interference or diffraction,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-1,16,relevant,Teaches superposition and interference of waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,1,partly,"Huygens's principle, used to explain diffraction",,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,2,not,Ray optics; no interference,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,3,relevant,Teaches interference of light,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,4,relevant,Teaches diffraction,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,6,partly,Electron diffraction as evidence for matter waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,7,partly,Double-slit interference introduces the wave function,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,8,partly,X-ray diffraction and coherent laser light,,12ebc76dc68a2026b8f6a7b876234d438568836d
+interference-and-diffraction,university-physics-volume-3,10,not,Resolution of a medical scanner only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,1,not,The second law is named as an example,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,2,not,Background maths only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,3,not,Describes motion without its causes,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,4,not,Describes motion without its causes,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,5,relevant,Teaches Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,6,relevant,"Applies Newton's laws to friction, circular motion and drag",,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,7,partly,The work-energy theorem comes from the second law,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,8,partly,"Works with forces, but replaces them with energy",,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,9,relevant,Momentum conservation comes from the third law,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,10,relevant,Teaches the second law for rotation,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,11,relevant,Second law applied to rolling and to angular momentum,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,12,relevant,Equilibrium is Newton's laws with no acceleration,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,13,relevant,Gravity as a force; orbits from the second law,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,14,partly,Pressure and buoyancy as balanced forces,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,15,relevant,Simple harmonic motion comes from the second law,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,16,partly,Wave speed on a string derived from the second law,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,17,not,Tension sets the speed of a wave; no use of the laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,1,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,2,partly,Gas pressure derived from molecules obeying Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,3,not,Forces on a piston in passing,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,4,not,"The second law is mentioned once, about reversing time",,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,5,partly,Electric forces; the third law for charges,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,6,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,7,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,8,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,9,not,Newton's laws are named as a comparison,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,10,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,11,partly,Motion of charges and wires under a magnetic force,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,12,partly,Third law for the force between two currents,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,13,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,14,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,15,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-2,16,not,One radiation pressure calculation,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,1,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,2,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,3,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,4,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,5,partly,"Inertial frames, and where Newton's laws stop holding",,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,6,not,"The Bohr electron obeys them, in one sentence",,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,7,not,Compared once with the Schrödinger equation,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,8,not,Refers back to another chapter,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,9,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,10,not,Doesn't use Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-3,11,not,"""Dynamics"" of the universe only",,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-1,1,not,One picture from a tunneling microscope,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-1,17,not,A shock wave compared with a wave packet,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-2,9,not,"Quantum number mentioned once, for superconductors",,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-2,10,not,Names a tunnel diode only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-2,13,not,Mentions nanotechnology only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-3,4,not,No quantum mechanics,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-3,6,relevant,"Photons, the Bohr model and matter waves lead into it",,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-3,7,relevant,Teaches quantum mechanics,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-3,8,relevant,The hydrogen atom solved with quantum mechanics,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-3,9,relevant,Electrons in solids as quantum particles in a box,,12ebc76dc68a2026b8f6a7b876234d438568836d
+quantum-mechanics,university-physics-volume-3,11,partly,The uncertainty principle explains exchanged particles,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-2,1,relevant,Teaches temperature and heat,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-2,2,relevant,Temperature explained by molecular motion; heat capacity,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-2,3,relevant,"Heat, work and internal energy",,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-2,4,relevant,"Heat engines, refrigerators and entropy",,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-2,9,partly,Resistance changes with temperature,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-2,16,not,"Radiation here means electromagnetic waves, not heat transfer",,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-3,6,partly,Blackbody radiation depends on temperature,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-3,9,not,Conduction here means electric current,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-3,10,not,Radiation here means nuclear radiation,,12ebc76dc68a2026b8f6a7b876234d438568836d
+temperature-and-heat,university-physics-volume-3,11,not,Temperature of the early universe only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,2,relevant,Teaches vectors,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,3,partly,"Displacement and velocity as vectors, in one dimension",,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,4,relevant,"Position, velocity and acceleration vectors",,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,5,relevant,Forces are added as vectors,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,7,relevant,Work is a dot product,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,9,relevant,Momentum is a vector; collisions solved by components,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,10,relevant,Torque is a cross product,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-1,12,partly,Equilibrium conditions written as vector and component equations,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-2,5,relevant,Electric field is a vector field; forces add as vectors,,12ebc76dc68a2026b8f6a7b876234d438568836d
+vectors,university-physics-volume-2,6,relevant,Flux is a dot product with an area vector,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-1,16,relevant,Teaches waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-1,17,relevant,"Sound as a wave; standing waves, beats",,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-2,16,relevant,Electromagnetic waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,1,partly,Light as a wave: Huygens's principle and polarization,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,3,relevant,Interference of light waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,4,relevant,Diffraction of light waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,5,partly,Doppler effect for light only,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,6,partly,Matter waves and wave-particle duality,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,7,partly,Wave functions build on wave ideas,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,8,not,Wavelengths of emitted light only,,12ebc76dc68a2026b8f6a7b876234d438568836d

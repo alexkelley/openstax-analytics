@@ -2,7 +2,8 @@
 """
 Extract raw tables from OpenStax CNXML book sources.
 
-Reads seeds/book_registry.csv, finds (or sparse-clones) each book's source repo, parses the
+Reads seeds/book_registry.csv, finds (or sparse-clones) each book's source repo at the
+commit pinned there (pinned_commit), parses the
 collection file and every module it lists, and writes one newline-delimited JSON file
 per raw table into data/raw/. No transformation beyond parsing: ordering, numbering
 and metrics happen in dbt.
@@ -61,8 +62,10 @@ def words(el):
     return len(WORD.findall("".join(el.itertext()))) if el is not None else 0
 
 
-def ensure_source(repo, src_override):
-    """Return a local path to the repo, sparse-cloning only collections + module CNXML."""
+def ensure_source(repo, src_override, commit):
+    """Return a local path to the repo at the pinned commit, sparse-cloning only
+    collections + module CNXML. A clone given with --src is used as it is; the dbt test
+    assert_source_matches_pinned_commit fails if it is at another commit."""
     if src_override:
         return Path(src_override).expanduser()
     dest = ROOT / "data" / "src" / repo.split("/")[-1]
@@ -72,7 +75,10 @@ def ensure_source(repo, src_override):
                         f"https://github.com/{repo}", str(dest)], check=True)
         subprocess.run(["git", "-C", str(dest), "sparse-checkout", "set", "--no-cone",
                         "/collections/", "/modules/*/index.cnxml", "/LICENSE"], check=True)
-        subprocess.run(["git", "-C", str(dest), "checkout"], check=True)
+    if commit_of(dest) != commit or not (dest / "modules").exists():
+        subprocess.run(["git", "-C", str(dest), "fetch", "--depth", "1", "--filter=blob:none",
+                        "origin", commit], check=True)
+        subprocess.run(["git", "-C", str(dest), "checkout", "--detach", commit], check=True)
     return dest
 
 
@@ -224,7 +230,7 @@ def main():
         specs = [r for r in csv.DictReader(f) if not args.books or r["book_slug"] in args.books]
     ex = Extractor()
     for spec in specs:
-        src = ensure_source(spec["source_repo"], args.src)
+        src = ensure_source(spec["source_repo"], args.src, spec["pinned_commit"])
         print(f"extracting {spec['book_slug']} from {src}")
         ex.book(spec, src)
     ex.write(Path(args.out))

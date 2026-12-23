@@ -38,6 +38,12 @@ seeds:
         data_tests: [not_null]
       - name: collection_file
         data_tests: [unique, not_null]
+      - name: pinned_commit
+        description: >
+          The commit of source_repo the loader reads, so an edit upstream can't change our
+          results unnoticed. To move to a newer text, change it here for every book of the
+          repo, then review topic_chapter_relevance.
+        data_tests: [not_null]
 
   - name: topics
     description: >
@@ -81,6 +87,35 @@ seeds:
           - relationships:
               arguments: {to: ref('topics'), field: topic_slug}
       - name: is_primary
+        data_tests: [not_null]
+
+  - name: topic_chapter_relevance
+    description: >
+      Ratings of how relevant a chapter is to a topic, used only to test the ranking of
+      chapters for a topic (ITC-7), never to produce it. Drafted by Claude; a rating
+      counts once reviewed_by is filled in. See acceptance/instructor-topic-chapters.md.
+    data_tests:
+      - unique_together:
+          arguments: {columns: [topic_slug, book_slug, chapter_number]}
+    config:
+      column_types:
+        chapter_number: integer
+        reviewed_by: varchar
+    columns:
+      - name: topic_slug
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('topics'), field: topic_slug}
+      - name: rating
+        data_tests:
+          - not_null
+          - accepted_values:
+              arguments: {values: ['relevant', 'partly', 'not']}
+      - name: reason
+        data_tests: [not_null]
+      - name: rated_at_commit
+        description: The source commit the chapter was rated at.
         data_tests: [not_null]
 
   - name: exercise_categories

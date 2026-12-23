@@ -232,3 +232,33 @@ questions, so the site can tell two stories.
 **Consequences.** The study plan (004) already fits the student: terms to review first are
 what carries over, and terms used later are what carries on. The instructor's results are
 ordered by relevance to the topic, not by reading order.
+
+---
+
+## 007 — Pin the source text, and test relevance against ratings made by people
+
+- **Date:** 2026-12-23
+- **Proposed by:** Alex (a reviewed relevance table); Claude (pin the source, use the
+  ratings only as a test)
+- **Status:** Pin built 2026-12-23 (branch `instructor-topics`); ratings drafted, waiting
+  for Alex's review
+
+**Context.** For a topic, the main way to fail is to list chapters that have little to do
+with it, and no count or null check catches that. Alex proposed rating chapters by hand,
+since the books change rarely. Checking that turned up a gap: the loader read whatever
+text OpenStax had published that day, so a rating or a result could go out of date without
+any change on our side.
+
+**Decision.**
+
+- **Pin.** `book_registry.csv` names the commit of the OpenStax source to load, and a test
+  fails if the loaded text is from another one.
+- **Ratings.** `topic_chapter_relevance.csv` holds a rating, a reason and the commit it was
+  made at. A test warns when the pin moves on.
+- **Ratings test the ranking and don't feed it.** A list built from the ratings would always
+  agree with them, and would say nothing about the topics nobody rated.
+
+**First result.** Against the draft ratings, 49 of the 100 chapters in ten top-10 lists are
+relevant, 27 partly and 24 not. Newton's Laws and Vectors have none in the last group;
+Quantum Mechanics has 6. Always showing 10 chapters pads the list for a narrow topic. What
+to do about it is decided after the review.

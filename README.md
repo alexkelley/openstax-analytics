@@ -131,7 +131,7 @@ Current load (3 books): 44 chapters, 338 modules, 5,001 exercises, 1,287 figures
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python loader/extract.py                       # sparse-clones the source into data/src/
+.venv/bin/python loader/extract.py                       # sparse-clones the source, at the pinned commit, into data/src/
 .venv/bin/python loader/load_duckdb.py
 .venv/bin/dbt build --profiles-dir .                     # DuckDB, local file openstax.duckdb
 .venv/bin/dbt build --profiles-dir . --target snowflake  # needs SNOWFLAKE_* env vars

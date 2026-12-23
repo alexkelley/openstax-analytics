@@ -1,0 +1,80 @@
+# Chapters for a topic
+
+**Status:** Criteria agreed 2026-12-23 (Alex). Not built. The pass mark for ITC-7 is open
+until the relevance ratings are reviewed.
+
+**User:** an instructor teaching topics from OpenStax, in whatever order suits the course
+([decisions 005 and 006](../DECISIONS.md)).
+
+**Question:** "Which chapters go with this topic?"
+
+**Worked example:** Newton's Laws. The criteria apply to every topic; this one is used to
+check them. The figures come from a prototype run on the data as of 2026-12-23.
+
+## Criteria
+
+| ID | Criterion | Example |
+|---|---|---|
+| ITC-1 | An instructor can pick any topic from the list and get at least one chapter. No chapter is listed twice. | Newton's Laws: 42 chapters |
+| ITC-2 | Each chapter shows its volume and number, its title and its reading time. | Vol 1 ch 5, Newton's Laws of Motion, 70 minutes |
+| ITC-3 | Chapters that teach the topic come first, then chapters with a section that also covers it, then chapters that only use it. Within each group, the most relevant come first. Ties go in reading order. | Vol 1 ch 5, ch 6, then ch 10 (also covers it, in §10.7), then ch 12 |
+| ITC-4 | The first 10 chapters are shown, with an option to see the rest. With 10 or fewer, there is no such option. | 10 shown, 32 more; Inductance has 6 and no option |
+| ITC-5 | Each chapter lists the numbers of its end-of-chapter questions on the topic that have answers in the book. Every chapter that teaches or also covers the topic has at least one. Any other chapter with none says so. | Vol 1 ch 5 has 41, ch 6 has 53 |
+| ITC-6 | Each chapter shows up to three of the topic's key terms that put it on the list. | Vol 1 ch 16, Waves: "tension" first |
+| ITC-7 | The chapters shown are relevant, measured against ratings made by people. | Pass mark to be agreed |
+
+**Relevant** (ITC-3) is a weighted count: how often the chapter uses the topic's key terms,
+with terms used throughout the course counting less. It is the rule CSP-3 uses.
+
+**On the topic** (ITC-5):
+
+- Conceptual questions and problems belong to a section. In a chapter that teaches or also
+  covers the topic, they count if their section does.
+- Additional and challenge problems mix the whole chapter, and the source files them all
+  under its last section. They count if their text uses one of the topic's key terms.
+- In a chapter that only uses the topic, every question is judged by its text.
+- Key terms used in more than half of the course's chapters, such as "force", don't count
+  as a match.
+
+## What failure looks like
+
+- A topic returns no chapters, or a reading time is empty.
+- A chapter that teaches or also covers the topic has no questions.
+- Electric Potential doesn't start with Vol 2 ch 7. A plain word count puts ch 10,
+  Direct-Current Circuits, first.
+- Interference and Diffraction leaves Vol 1 ch 16 out of the first 10. It has the section
+  "Interference of Waves", but ranks low on the weighted count.
+- Friction, Vol 1 ch 6, leaves out Problem 109 (blocks with a coefficient of friction,
+  filed under §6.4) or includes Problem 93 (tension in a string).
+- The chapters shown aren't relevant to the topic. This is the main risk.
+
+## Checking relevance (ITC-7)
+
+`seeds/topic_chapter_relevance.csv` rates chapters as relevant, partly or not relevant, with
+a reason. It covers the first 10 chapters for 10 topics, one more for Quantum Mechanics,
+where two chapters tied for tenth place, and all 44 chapters for Newton's Laws, to catch
+any the ranking missed.
+
+- **Relevant:** teaches the topic, develops it or directly applies it.
+- **Partly:** has a useful example or a related idea, but isn't a chapter to teach it from.
+- **Not relevant:** mentions it in passing, or uses the word in another sense.
+
+Claude drafted the ratings on 2026-12-23 from the chapter text, without the scores in view,
+though it had seen earlier rankings for four of the topics. A rating counts once
+`reviewed_by` is filled in. The ratings test the ranking and are never used to produce it.
+
+## Known limits
+
+- **Everyday and double meanings.** As in the study plan, terms are matched by spelling.
+  "Radiation" in Temperature and Heat also finds nuclear radiation.
+- **Questions that don't name the idea** are missed when they're judged by text, such as
+  "Repeat the preceding problem".
+- **Question numbers are derived.** The source has none. 4,222 of the 4,646 were confirmed
+  against the PDFs on 2026-12-23; no numbering errors were found in the rest that could be
+  checked.
+
+## Changes
+
+| Date | Change | Why |
+|---|---|---|
+| 2026-12-23 | First agreed version | Alex's draft, plus the weighted count, the question rules, the matching terms and the relevance ratings |

@@ -7,6 +7,7 @@ say what it has to do. The dbt tests prove that it does.
 | Feature | User | IDs | Status |
 |---|---|---|---|
 | [Chapter study plan](chapter-study-plan.md) | Student studying alone | `CSP-n` | Built |
+| [Chapters for a topic](instructor-topic-chapters.md) | Instructor teaching by topic | `ITC-n` | Criteria agreed |
 
 ## How it works
 

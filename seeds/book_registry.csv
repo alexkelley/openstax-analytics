@@ -1,4 +1,4 @@
-book_slug,course_slug,book_order,volume_label,title,subject,source_repo,collection_file
-university-physics-volume-1,university-physics,1,Vol 1,University Physics Volume 1,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-1.collection.xml
-university-physics-volume-2,university-physics,2,Vol 2,University Physics Volume 2,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-2.collection.xml
-university-physics-volume-3,university-physics,3,Vol 3,University Physics Volume 3,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-3.collection.xml
+book_slug,course_slug,book_order,volume_label,title,subject,source_repo,collection_file,pinned_commit
+university-physics-volume-1,university-physics,1,Vol 1,University Physics Volume 1,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-1.collection.xml,12ebc76dc68a2026b8f6a7b876234d438568836d
+university-physics-volume-2,university-physics,2,Vol 2,University Physics Volume 2,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-2.collection.xml,12ebc76dc68a2026b8f6a7b876234d438568836d
+university-physics-volume-3,university-physics,3,Vol 3,University Physics Volume 3,physics,openstax/osbooks-university-physics-bundle,collections/university-physics-volume-3.collection.xml,12ebc76dc68a2026b8f6a7b876234d438568836d
