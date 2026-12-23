@@ -39,6 +39,50 @@ seeds:
       - name: collection_file
         data_tests: [unique, not_null]
 
+  - name: topics
+    description: >
+      Topics an instructor would look for ("Newton's Laws"), distilled by hand from the
+      chapter and section titles. A topic may cover part of a chapter or more than one.
+      Drafted by Claude, reviewed by Alex (DECISIONS.md, 005).
+    data_tests:
+      - unique_together:
+          arguments: {columns: [course_slug, topic_order]}
+    columns:
+      - name: topic_slug
+        data_tests: [unique, not_null]
+      - name: course_slug
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('courses'), field: course_slug}
+      - name: topic_order
+        description: The topic's place in the list, in the course's reading order.
+        data_tests: [not_null]
+      - name: topic_name
+        data_tests: [unique, not_null]
+
+  - name: topic_sections
+    description: >
+      Which sections teach each topic. Every section has exactly one primary topic, so
+      totals by topic don't count a section twice. A section may also be listed under
+      another topic (is_primary = false) when an instructor assigning that topic would
+      plausibly assign the section too; using the topic's ideas isn't enough.
+    data_tests:
+      - unique_together:
+          arguments: {columns: [topic_slug, book_slug, chapter_number, section_number]}
+    config:
+      column_types:
+        chapter_number: integer
+        section_number: integer
+    columns:
+      - name: topic_slug
+        data_tests:
+          - not_null
+          - relationships:
+              arguments: {to: ref('topics'), field: topic_slug}
+      - name: is_primary
+        data_tests: [not_null]
+
   - name: exercise_categories
     description: >
       Maps where an exercise sits in the CNXML (review section class or note class) to

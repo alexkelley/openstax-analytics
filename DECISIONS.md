@@ -131,8 +131,9 @@ all match the previous version row for row.
 - **Proposed by:** Alex chose the study plan as the student feature and moved this work
   ahead of the rest of the roadmap; Claude proposed limiting the scope to one feature
   per user and writing the criteria before the model
-- **Status:** Student feature built 2026-12-22 (branch `chapter-study-plan`); instructor
-  feature accepted, not built
+- **Status:** Student feature built 2026-12-22 (branch `chapter-study-plan`); the
+  instructor question is replaced by
+  [005](#005--the-instructor-starts-from-a-topic-not-a-chapter-range)
 
 **Context.** 002 listed about ten questions for two users, too many to build at once.
 Claude first suggested a narrower student feature: what to review before one section.
@@ -166,3 +167,40 @@ Kirchhoff's rules to standing waves.
 **Why.** Every existing check passes on this data, and a 33-section review list still
 wouldn't help a student. The missing piece is an agreed definition of a good plan, and
 that has to come before the SQL.
+
+---
+
+## 005 — The instructor starts from a topic, not a chapter range
+
+- **Date:** 2026-12-23
+- **Proposed by:** Alex (start from a topic; take the topics from the book's titles; rank
+  the results by how much each chapter uses the topic's terms). Claude proposed keeping
+  the topic list in seeds instead of the loader, and drafted it; Alex reviewed it
+- **Status:** Topic list built 2026-12-23 (branch `instructor-topics`); the feature is
+  accepted, not built, and its acceptance criteria come first
+
+**Context.** 004 gave the instructor the question "If I teach chapters X–Y, what do
+students need from outside them?" Alex pointed out that an instructor starts from a topic,
+such as Newton's Laws, and wants the chapters that go with it. The model had no topics,
+only key terms, and those don't stand in for them: no key term is called "Newton's Laws",
+and the nearest, "newton", is mostly the unit.
+
+**Decision.**
+
+- **Two seeds.** `topics.csv` lists 43 topics distilled from the chapter and section
+  titles. `topic_sections.csv` says which sections teach each one.
+- **One primary topic per section**, so totals don't count a section twice. A section can
+  also be listed under a second topic if an instructor assigning that topic would
+  plausibly assign the section.
+- **Topics join to key terms through the section** that defines the term, so topic names
+  are never matched against the text.
+- **Long result lists are fine if they're ranked.** Vectors are used almost everywhere,
+  and the list should say so. The ranking rule is settled in the acceptance criteria.
+
+**Why seeds, not the loader.** The raw tables hold what the books say. Grouping titles
+into topics is a judgment, so it belongs in a file that people can review and tests can
+check. The chapter introductions were considered as a source too, but the section titles
+are more specific.
+
+**Consequences.** Another course needs its own topic list. The chapter-range question from
+004 may return as a second step: what students need before a topic's chapters.
