@@ -1,24 +1,46 @@
-# OpenStax Textbook Analytics
+# OpenStax Physics Textbook Analytics
 
 [![pipeline](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml/badge.svg)](https://github.com/alexkelley/openstax-analytics/actions/workflows/ci.yml) · **[Dashboard](https://alexkelley.github.io/openstax-analytics/)** · [dbt docs](https://alexkelley.github.io/openstax-analytics/docs/)
 
-An analytics-engineering project over the source of OpenStax's open textbooks: load the
-CNXML source into a warehouse, model it with dbt into a tested, documented star schema,
-define metrics once, and build a dashboard and an AI Q&A layer that answer from those
-governed definitions.
+**Plan what to study, or what to teach, from OpenStax's three-volume *University Physics*.**
+A tested dbt pipeline turns the books' source files into answers for two people:
 
-A **course** is an ordered list of books (`seeds/courses.csv`, `seeds/book_registry.csv`).
-Here it's the three volumes of *University Physics*, 44 chapters read in order, so a Vol 3
-section can depend on a Vol 1 definition. Labels use the printed reference ("Vol 2 §10.3").
-Questions it answers: Which chapters lean on which
-earlier chapters? Which sections depend most on concepts defined earlier? Where is a
-term used before the course defines it? How does exercise coverage vary by chapter?
+| | Starts from | Gets |
+|---|---|---|
+| **A student** studying alone | [a chapter](https://alexkelley.github.io/openstax-analytics/study-plan) | terms to review first, reading time, exercises with answers, and terms later chapters rely on |
+| **An instructor** | [a topic](https://alexkelley.github.io/openstax-analytics/topic-chapters) | the chapters that cover it, most relevant first, with reading time and the questions students can check |
 
-**Status:** phase 3 done: a Semantic Layer of 15 metrics, queried with MetricFlow, feeds
-a public [dashboard](https://alexkelley.github.io/openstax-analytics/). Underneath: marts for
-sections, concepts, exercises and a prerequisite graph across University Physics Vols 1–3,
-143 tests (acceptance and unit tests, reconciliation with the printed books, strict SQL type-checking)
-and column-level lineage in the docs. See the roadmap below.
+[![Stacked bar chart of prerequisite concept uses in each chapter, for Volumes 1 to 3, colored by whether the concept was defined in the same chapter, an earlier chapter of the same volume, or an earlier volume. In Volume 3, most come from earlier volumes.](images/prerequisites-by-chapter.png)](https://alexkelley.github.io/openstax-analytics/)
+
+**At a glance:** 44 chapters · 4,646 end-of-chapter exercises · 143 automated tests · 15 metrics
+defined once in dbt's Semantic Layer · site and docs rebuilt on every merge
+
+## Why I built it
+
+Early in 2026, with AI agents suddenly good enough to act as a tutor, I started learning
+college physics on my own time. I chose OpenStax because its open license let me reshape
+the text around how I study. This project grew out of that: what can the book's own
+structure tell a learner, or an instructor planning a course?
+
+One answer: **86% of prerequisite concept uses rely on an earlier chapter**, and 43% on an
+earlier volume. Knowing what to review first matters.
+
+## Can you trust the numbers?
+
+A dbt test compares every chapter with counts verified against the printed books. It caught a
+real error: two Volume 3 chapters were each one practice item short, because the source reuses
+the same ID in different sections. The query had run without errors and the totals looked
+plausible. All 44 chapters now match, and the test runs on every change.
+More in [Data quality, by design](#data-quality-by-design).
+
+## How I worked with AI
+
+I built this with Claude Code. For both features, the acceptance criteria came first, in plain
+English, and automated tests check nearly all of them:
+
+- [acceptance/](acceptance/) says what each feature has to do, and how each criterion is proven.
+- [DECISIONS.md](DECISIONS.md) records the decisions that changed direction: who proposed each
+  one, me or Claude, and what it replaced.
 
 ## How it works
 
@@ -51,6 +73,12 @@ metrics   Semantic Layer on mart_section_metrics: 15 metrics (simple, ratio, der
           → MetricFlow queries → dashboard headline tables
 site      Observable Framework dashboard (/) + dbt docs with column lineage (/docs/)
 ```
+
+### A course is an ordered list of books
+
+The course is defined in `seeds/courses.csv` and `seeds/book_registry.csv`. Here it's the three
+volumes of *University Physics* read in order, so a Vol 3 section can depend on a Vol 1
+definition. Labels use the printed reference ("Vol 2 §10.3").
 
 ### Metrics layer
 
@@ -160,14 +188,10 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 2. Marts, tests and docs for Volumes 1–3 (DuckDB). ✅ Docs site live on GitHub Pages.
    Snowflake load to follow.
 3. Metrics layer (Semantic Layer + MetricFlow) and a public dashboard. ✅
-4. AI Q&A over the metrics layer, with an evaluation set.
+4. AI Q&A over the metrics layer, with an evaluation set. Not started.
 
-Before phase 4: one feature for each of two users. The
-[chapter study plan](https://alexkelley.github.io/openstax-analytics/study-plan), for a student
-studying on their own, is built. ✅ So is [chapters for a topic](https://alexkelley.github.io/openstax-analytics/topic-chapters),
-for an instructor teaching by topic. ✅ What each
-has to do is agreed first, in [acceptance/](acceptance/). Why:
-[DECISIONS.md](DECISIONS.md), the project's decision log.
+Between phases 3 and 4 came the two features above, the chapter study plan and chapters for a
+topic. ✅
 
 ## Site
 
