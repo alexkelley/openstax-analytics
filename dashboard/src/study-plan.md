@@ -9,7 +9,7 @@ const terms = await FileAttachment("data/study_plan_terms.csv").csv({typed: true
 ```
 
 ```js
-const plan = view(Inputs.select(plans, {label: "Chapter", format: (d) => `${d.chapter_reference}: ${d.chapter_title}`}));
+const plan = view(Inputs.select(plans, {label: "Chapter", width: 380, format: (d) => `${d.chapter_reference}: ${d.chapter_title}`}));
 ```
 
 ```js
