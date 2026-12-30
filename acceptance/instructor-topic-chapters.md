@@ -16,10 +16,10 @@ check them. The figures come from a prototype run on the data as of 2026-12-23.
 
 | ID | Criterion | Example |
 |---|---|---|
-| ITC-1 | An instructor can pick any topic from the list and get at least one chapter. No chapter is listed twice. | Newton's Laws: 42 chapters |
+| ITC-1 | An instructor can pick any topic from the list and get at least one chapter. No chapter is listed twice. | Newton's Laws: 41 chapters |
 | ITC-2 | Each chapter shows its volume and number, its title and its reading time. | Vol 1 ch 5, Newton's Laws of Motion, 70 minutes |
 | ITC-3 | Chapters that teach the topic come first, then chapters with a section that also covers it, then chapters that only use it. Within each group, the most relevant come first. Ties go in reading order. | Vol 1 ch 5, ch 6, then ch 10 (also covers it, in §10.7), then ch 12 |
-| ITC-4 | The first 5 chapters are shown, with an option to see the rest. With 5 or fewer, there is no such option. | 5 shown, 37 more; Inductance has 6, so 1 more |
+| ITC-4 | The first 5 chapters are shown, with an option to see the rest. With 5 or fewer, there is no such option. | 5 shown, 36 more; Inductance has 4 and no option |
 | ITC-5 | Each chapter lists the numbers of its end-of-chapter questions on the topic that have answers in the book. Every chapter that teaches or also covers the topic has at least one. Any other chapter with none says so. | Vol 1 ch 5 has 41, ch 6 has 53 |
 | ITC-6 | Each chapter shows up to three of the topic's key terms that put it on the list. | Vol 1 ch 16, Waves: "tension" first |
 | ITC-7 | The chapters shown are relevant, measured against ratings made by people. No topic has a "not relevant" chapter in its first 3, or more than one in its first 5. Across all the first 5s, at least 90% are relevant or partly relevant. | Newton's Laws: all 5 relevant |
@@ -70,9 +70,9 @@ worse. It doesn't show how well the ranking does on the 33 topics nobody rated.
 ## Known limits
 
 - **Everyday and double meanings.** As in the study plan, terms are matched by spelling.
-  "Radiation" in Temperature and Heat also finds nuclear radiation. For Inductance, "henry"
-  (the unit) also finds Henry Cavendish and William Henry Bragg, which puts Vol 1 ch 13 and
-  Vol 3 ch 4 in the first 5.
+  "Radiation" in Temperature and Heat also finds nuclear radiation. Units
+  named after people are the exception: "henry" counts only in lower case, so it doesn't find
+  Henry Cavendish ([decision 009](../DECISIONS.md)).
 - **Questions that don't name the idea** are missed when they're judged by text, such as
   "Repeat the preceding problem".
 - **Question numbers are derived.** The source has none. 4,222 of the 4,646 were confirmed
@@ -83,5 +83,6 @@ worse. It doesn't show how well the ranking does on the 33 topics nobody rated.
 
 | Date | Change | Why |
 |---|---|---|
+| 2026-12-30 | Examples updated: Newton's Laws has 41 chapters, Inductance 4 | Units named after people no longer match the people ([decision 009](../DECISIONS.md)) |
 | 2026-12-30 | ITC-4 shows 5 chapters instead of 10; ITC-7 has a pass mark | Of the 100 chapters in ten first-10 lists, 24 were rated not relevant in the draft; in the first 5s, 2 of 50 ([decision 008](../DECISIONS.md)) |
 | 2026-12-23 | First agreed version | Alex's draft, plus the weighted count, the question rules, the matching terms and the relevance ratings |

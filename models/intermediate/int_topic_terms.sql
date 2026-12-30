@@ -18,6 +18,7 @@ select
     c.term_display,
     c.term_normalized,
     c.match_term,
+    c.is_case_sensitive,
     p.chapters_using,
     ln((z.chapters + 1.0) / p.chapters_using)     as weight,
     p.chapters_using > z.chapters / 2.0           as is_common

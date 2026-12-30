@@ -17,7 +17,7 @@ term used before the course defines it? How does exercise coverage vary by chapt
 **Status:** phase 3 done: a Semantic Layer of 15 metrics, queried with MetricFlow, feeds
 a public [dashboard](https://alexkelley.github.io/openstax-analytics/). Underneath: marts for
 sections, concepts, exercises and a prerequisite graph across University Physics Vols 1–3,
-140 tests (acceptance and unit tests, reconciliation with the printed books, strict SQL type-checking)
+143 tests (acceptance and unit tests, reconciliation with the printed books, strict SQL type-checking)
 and column-level lineage in the docs. See the roadmap below.
 
 ## How it works

@@ -19,6 +19,7 @@ select
          then e.book_slug || '/' || e.module_id || '#' || e.note_id end as note_key,
     e.has_solution,
     e.problem_word_count::integer                 as problem_word_count,
+    e.problem_text,
     lower(e.problem_text)                         as problem_text_lower
 from exercises e
 left join categories c_sec

@@ -118,6 +118,15 @@ seeds:
         description: The source commit the chapter was rated at.
         data_tests: [not_null]
 
+  - name: units_named_after_people
+    description: >
+      Units that share a spelling with a person's name (newton, henry). Written out, a unit
+      is in lower case, so these terms are matched in lower case only and "Henry Cavendish"
+      isn't a use of the henry. General to physics, not to one course (DECISIONS.md, 009).
+    columns:
+      - name: unit_name
+        data_tests: [unique, not_null]
+
   - name: exercise_categories
     description: >
       Maps where an exercise sits in the CNXML (review section class or note class) to

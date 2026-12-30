@@ -6,7 +6,7 @@
 --                           the chapter's last section, and every question in a chapter that
 --                           only uses the topic. Common terms ("force") don't count.
 with questions as (
-    select e.exercise_key, e.section_key, e.chapter_key, e.problem_number, x.problem_text_lower,
+    select e.exercise_key, e.section_key, e.chapter_key, e.problem_number, x.problem_text, x.problem_text_lower,
            e.exercise_category in ('conceptual_question', 'problem') as belongs_to_section
     from {{ ref('fct_exercises') }} e
     join {{ ref('stg_exercises') }} x using (exercise_key)
@@ -32,7 +32,8 @@ by_text as (
      and not t.is_common
      and contains(c.problem_text_lower, t.match_term)
     where (c.topic_group = 3 or not c.belongs_to_section)
-      and regexp_matches(c.problem_text_lower, '\b' || regexp_escape(t.match_term) || '(s|es)?\b')
+      and regexp_matches(case when t.is_case_sensitive then c.problem_text else c.problem_text_lower end,
+                         '\b' || regexp_escape(t.match_term) || '(s|es)?\b')
 )
 select topic_slug || '|' || exercise_key as topic_question_key, *
 from (select * from by_section union all select * from by_text) q

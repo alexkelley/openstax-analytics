@@ -296,3 +296,26 @@ of the 100 chapters shown were rated not relevant.
 relevant chapters from their first 10 behind the option. The pass mark was chosen from the
 ratings it is measured against, so it catches a ranking that gets worse and says nothing
 about the 33 unrated topics.
+
+---
+
+## 009 — Units named after people count only in lower case
+
+- **Date:** 2026-12-30
+- **Proposed by:** Claude; Alex approved fixing the "henry" match, and Claude widened the
+  fix to every unit named after a person
+- **Status:** Built (branch `instructor-topics`)
+
+**Context.** Terms are matched by spelling, ignoring case. For Inductance, "henry" the unit
+matched Henry Cavendish and William Henry Bragg, so Gravitation and Diffraction were in its
+first 5. The same thing happened with other units: 302 of the 320 mid-sentence matches for
+"newton" were capitalized, mostly Newton's laws and Newton himself.
+
+**Decision.** `units_named_after_people.csv` lists these units, and they match in lower case
+only. Written out, a unit is in lower case, so this is the books' own convention.
+
+**Effect.** Two of the 43 first-5 lists changed: Inductance lost its two wrong chapters, and
+Magnetic Fields and Forces lost Vol 2 ch 6. No list for a rated topic changed. In the study
+plan, 8 of the 43 "review first" lists and 6 of the 43 "worth learning well" lists changed.
+
+**Limit.** A unit that starts a sentence isn't counted. Other double meanings remain ("node").

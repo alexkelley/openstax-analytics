@@ -15,7 +15,7 @@ term_spread as (
     group by 1
 ),
 specific_terms as (
-    select k.topic_slug, c.match_term
+    select k.topic_slug, c.match_term, c.is_case_sensitive
     from topic_section_keys k
     join {{ ref('dim_concepts') }} c on c.defining_section_key = k.section_key
     join term_spread p using (concept_key)
@@ -32,7 +32,8 @@ judged as (
                             where k.topic_slug = m.topic_slug and k.section_key = n.module_key)
                else exists (select 1 from specific_terms t
                             where t.topic_slug = m.topic_slug
-                              and regexp_matches(n.problem_text_lower,
+                              and regexp_matches(case when t.is_case_sensitive then n.problem_text
+                                                      else n.problem_text_lower end,
                                                  '\b' || regexp_escape(t.match_term) || '(s|es)?\b'))
            end as on_topic
     from {{ ref('mart_topic_chapters') }} m
