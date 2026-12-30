@@ -4,7 +4,6 @@
 -- The groups are worked out again here from the topic list. Relevance is checked without
 -- repeating the model's formula: a chapter must not come after one in its group that uses
 -- none of the topic's terms more often and at least one of them less often.
-{{ config(enabled=false) }}  -- until mart_topic_chapters is built
 with topic_section_keys as (
     select t.topic_slug, t.is_primary, m.module_key as section_key, m.chapter_key
     from {{ ref('topic_sections') }} t

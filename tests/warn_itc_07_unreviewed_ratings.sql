@@ -1,6 +1,6 @@
 -- First-5 chapters of the rated topics that ITC-7 can't judge yet, because the rating is
 -- missing or nobody has signed it (reviewed_by).
-{{ config(severity='warn', enabled=false) }}  -- until mart_topic_chapters is built
+{{ config(severity='warn') }}
 select m.topic_slug, m.chapter_rank, m.chapter_reference, m.chapter_title, r.rating, r.reason
 from {{ ref('mart_topic_chapters') }} m
 join {{ ref('dim_chapters') }} c using (chapter_key)

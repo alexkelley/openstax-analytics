@@ -269,8 +269,7 @@ to do about it is decided after the review.
 
 - **Date:** 2026-12-30
 - **Proposed by:** Claude (five chapters, the pass mark); agreed by Alex
-- **Status:** Criteria updated and tests written (branch `instructor-topics`); the model
-  isn't built. Alex reviewed all 135 ratings the same day and changed none, so the figures
+- **Status:** Built 2026-12-30 (branch `instructor-topics`). Alex reviewed all 135 ratings the same day and changed none, so the figures
   below stand
 
 **Context.** 007 found that always showing 10 chapters pads the list for a narrow topic: 24

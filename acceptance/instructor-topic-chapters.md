@@ -1,8 +1,8 @@
 # Chapters for a topic
 
 **Status:** Criteria agreed 2026-12-23 (Alex); ITC-4 changed and the ITC-7 pass mark
-agreed 2026-12-30. Tests written for ITC-1 to ITC-4 and ITC-7, switched off until the model
-is built. Alex reviewed all 135 relevance ratings on 2026-12-30.
+agreed 2026-12-30. Built 2026-12-30.
+Alex reviewed all 135 relevance ratings on 2026-12-30.
 
 **User:** an instructor teaching topics from OpenStax, in whatever order suits the course
 ([decisions 005 and 006](../DECISIONS.md)).
@@ -70,7 +70,9 @@ worse. It doesn't show how well the ranking does on the 33 topics nobody rated.
 ## Known limits
 
 - **Everyday and double meanings.** As in the study plan, terms are matched by spelling.
-  "Radiation" in Temperature and Heat also finds nuclear radiation.
+  "Radiation" in Temperature and Heat also finds nuclear radiation. For Inductance, "henry"
+  (the unit) also finds Henry Cavendish and William Henry Bragg, which puts Vol 1 ch 13 and
+  Vol 3 ch 4 in the first 5.
 - **Questions that don't name the idea** are missed when they're judged by text, such as
   "Repeat the preceding problem".
 - **Question numbers are derived.** The source has none. 4,222 of the 4,646 were confirmed

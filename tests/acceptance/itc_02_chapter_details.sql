@@ -1,7 +1,6 @@
 -- ITC-2: Each chapter shows its volume and number, its title and its reading time.
 -- Rule: they match the chapter, and the reading time is its body words at 238 per minute.
 -- Example: Vol 1 ch 5, Newton's Laws of Motion, 70 minutes.
-{{ config(enabled=false) }}  -- until mart_topic_chapters is built
 with words as (
     select m.chapter_key, sum(t.body_word_count) as body_words
     from {{ ref('stg_modules') }} m

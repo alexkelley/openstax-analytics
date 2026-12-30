@@ -1,6 +1,5 @@
 -- ITC-1: An instructor can pick any topic and get at least one chapter. No chapter is
 -- listed twice, and every chapter listed exists.
-{{ config(enabled=false) }}  -- until mart_topic_chapters is built
 select t.topic_slug, null as chapter_key, 'topic returns no chapters' as problem
 from {{ ref('topics') }} t
 where not exists (select 1 from {{ ref('mart_topic_chapters') }} m where m.topic_slug = t.topic_slug)

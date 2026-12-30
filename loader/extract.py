@@ -18,7 +18,8 @@ Raw tables (one row per ...):
     modules         module (preface, chapter introduction, section, appendix)
     glossary_terms  glossary definition in a module's end-of-module glossary
     term_mentions   <term> element in module body text
-    exercises       exercise, with the review section or note it sits in
+    exercises       exercise, with the review section or note it sits in and the problem's
+                    text (used to match questions to topics; never committed or published)
     figures         figure
     links           cross-reference or external link
     module_text     module body text, without end-of-chapter review and summary blocks
@@ -191,7 +192,8 @@ class Extractor:
                     note_class=note.get("class") if note is not None else None,
                     note_id=note.get("id") if note is not None else None,
                     has_solution=el.find("x:solution", NS) is not None,
-                    problem_word_count=words(el.find("x:problem", NS))))
+                    problem_word_count=words(el.find("x:problem", NS)),
+                    problem_text=text_of(el.find("x:problem", NS))))
             elif name == "figure":
                 self.rows["figures"].append(dict(
                     book_slug=slug, module_id=mid, figure_id=el.get("id"), document_order=order,

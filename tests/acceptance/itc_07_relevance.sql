@@ -5,7 +5,6 @@
 --   3. at least 90% of all the first-5 chapters are relevant or partly relevant
 -- Only ratings with reviewed_by filled in count. warn_itc_07_unreviewed_ratings lists the
 -- first-5 chapters this test can't judge yet.
-{{ config(enabled=false) }}  -- until mart_topic_chapters is built
 with rated as (
     select m.topic_slug, m.chapter_rank, r.rating
     from {{ ref('mart_topic_chapters') }} m

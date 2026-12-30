@@ -286,6 +286,58 @@ models:
       - name: later_chapters_using
         description: Later chapters that use the term.
 
+  - name: mart_topic_chapters
+    description: >
+      One row per topic and chapter that teaches, covers or uses it, ranked for an
+      instructor. Criteria ITC-1 to ITC-7 in acceptance/instructor-topic-chapters.md;
+      tests in tests/acceptance/.
+    columns:
+      - name: topic_chapter_key
+        data_tests: [unique, not_null]
+      - name: chapter_rank
+        description: 1 = first in the list. Group, then relevance, then reading order (ITC-3).
+      - name: shown_first
+        description: In the first 5, shown without asking for the rest (ITC-4).
+      - name: topic_group
+        description: >
+          1 = a section mainly teaches the topic; 2 = a section also covers it; 3 = the
+          chapter only uses its key terms.
+      - name: reading_minutes
+        description: Time to read the chapter at 238 words per minute (ITC-2).
+      - name: relevance_score
+        description: >
+          Mentions of the topic's key terms, with terms used throughout the course
+          counting less. Compares chapters within a topic, not across topics.
+      - name: answered_questions
+        description: Rows in mart_topic_chapter_questions; 0 means none to list (ITC-5).
+
+  - name: mart_topic_chapter_questions
+    description: >
+      The end-of-chapter questions on a topic, in each of its chapters, that have answers
+      in the book (ITC-5).
+    columns:
+      - name: topic_question_key
+        data_tests: [unique, not_null]
+      - name: problem_number
+        description: The question's number in the printed chapter (derived; the source has none).
+      - name: matched_by
+        description: >
+          'section' if the question belongs to a section that covers the topic, 'text' if
+          its wording uses one of the topic's key terms.
+        data_tests:
+          - accepted_values:
+              arguments: {values: ['section', 'text']}
+
+  - name: mart_topic_chapter_terms
+    description: Up to three of the topic's key terms that put a chapter on its list (ITC-6).
+    columns:
+      - name: topic_chapter_term_key
+        data_tests: [unique, not_null]
+      - name: term_rank
+        description: 1 = adds most to the chapter's relevance to the topic.
+      - name: mentions
+        description: Times the chapter uses the term.
+
 unit_tests:
   - name: usage_relation_follows_reading_order
     description: >
