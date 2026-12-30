@@ -37,7 +37,7 @@ friction,university-physics-volume-1,9,not,Named only as an example of an extern
 friction,university-physics-volume-1,10,not,Mentioned only as a small energy loss,,12ebc76dc68a2026b8f6a7b876234d438568836d
 friction,university-physics-volume-1,11,relevant,Rolling with and without slipping depends on friction,,12ebc76dc68a2026b8f6a7b876234d438568836d
 friction,university-physics-volume-1,12,partly,The leaning ladder problems need static friction,,12ebc76dc68a2026b8f6a7b876234d438568836d
-friction,university-physics-volume-1,14,partly,Viscosity is friction within a fluid,,12ebc76dc68a2026b8f6a7b876234d438568836d
+friction,university-physics-volume-1,14,partly,Viscosity is friction within a fluid,Alex,12ebc76dc68a2026b8f6a7b876234d438568836d
 friction,university-physics-volume-2,3,not,One remark about friction reducing the work done,,12ebc76dc68a2026b8f6a7b876234d438568836d
 interference-and-diffraction,university-physics-volume-1,1,not,No interference or diffraction,,12ebc76dc68a2026b8f6a7b876234d438568836d
 interference-and-diffraction,university-physics-volume-1,16,relevant,Teaches superposition and interference of waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
@@ -55,7 +55,7 @@ newtons-laws,university-physics-volume-1,3,not,Describes motion without its caus
 newtons-laws,university-physics-volume-1,4,not,Describes motion without its causes,,12ebc76dc68a2026b8f6a7b876234d438568836d
 newtons-laws,university-physics-volume-1,5,relevant,Teaches Newton's laws,,12ebc76dc68a2026b8f6a7b876234d438568836d
 newtons-laws,university-physics-volume-1,6,relevant,"Applies Newton's laws to friction, circular motion and drag",,12ebc76dc68a2026b8f6a7b876234d438568836d
-newtons-laws,university-physics-volume-1,7,partly,The work-energy theorem comes from the second law,,12ebc76dc68a2026b8f6a7b876234d438568836d
+newtons-laws,university-physics-volume-1,7,partly,The work-energy theorem comes from the second law,Alex,12ebc76dc68a2026b8f6a7b876234d438568836d
 newtons-laws,university-physics-volume-1,8,partly,"Works with forces, but replaces them with energy",,12ebc76dc68a2026b8f6a7b876234d438568836d
 newtons-laws,university-physics-volume-1,9,relevant,Momentum conservation comes from the third law,,12ebc76dc68a2026b8f6a7b876234d438568836d
 newtons-laws,university-physics-volume-1,10,relevant,Teaches the second law for rotation,,12ebc76dc68a2026b8f6a7b876234d438568836d
@@ -131,6 +131,6 @@ waves,university-physics-volume-3,1,partly,Light as a wave: Huygens's principle 
 waves,university-physics-volume-3,3,relevant,Interference of light waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
 waves,university-physics-volume-3,4,relevant,Diffraction of light waves,,12ebc76dc68a2026b8f6a7b876234d438568836d
 waves,university-physics-volume-3,5,partly,Doppler effect for light only,,12ebc76dc68a2026b8f6a7b876234d438568836d
-waves,university-physics-volume-3,6,partly,Matter waves and wave-particle duality,,12ebc76dc68a2026b8f6a7b876234d438568836d
+waves,university-physics-volume-3,6,partly,Matter waves and wave-particle duality,Alex,12ebc76dc68a2026b8f6a7b876234d438568836d
 waves,university-physics-volume-3,7,partly,Wave functions build on wave ideas,,12ebc76dc68a2026b8f6a7b876234d438568836d
 waves,university-physics-volume-3,8,not,Wavelengths of emitted light only,,12ebc76dc68a2026b8f6a7b876234d438568836d

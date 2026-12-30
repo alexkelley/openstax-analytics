@@ -262,3 +262,38 @@ any change on our side.
 relevant, 27 partly and 24 not. Newton's Laws and Vectors have none in the last group;
 Quantum Mechanics has 6. Always showing 10 chapters pads the list for a narrow topic. What
 to do about it is decided after the review.
+
+---
+
+## 008 — Show five chapters for a topic, and set the pass mark for relevance
+
+- **Date:** 2026-12-30
+- **Proposed by:** Claude (five chapters, the pass mark); agreed by Alex
+- **Status:** Criteria updated and tests written (branch `instructor-topics`); the model
+  isn't built. Alex has reviewed 3 of the 135 ratings, so the figures below rest mostly on
+  Claude's drafts
+
+**Context.** 007 found that always showing 10 chapters pads the list for a narrow topic: 24
+of the 100 chapters shown were rated not relevant.
+
+**Options.** "Useful" means relevant or partly relevant.
+
+| Option | Useful | Worst topic | Relevant chapters behind "see the rest" |
+|---|---|---|---|
+| Show 10 | 76% | 40% | 0 |
+| Up to 10, dropping scores under 30 unless a section covers the topic | 91% | 60% | 3 |
+| **Show 5** | **96%** | **80%** | **12** |
+
+**Decision.**
+
+- **Show 5**, with an option to see the rest (ITC-4). It is easy to explain and has no
+  score cutoff tuned to these ratings.
+- **Pass mark** (ITC-7): no "not relevant" chapter in a topic's first 3, at most one in its
+  first 5, and at least 90% useful across all the first 5s.
+- **Only reviewed ratings count.** A separate test warns about chapters in the first 5s
+  whose rating nobody has signed.
+
+**Consequences.** Broad topics pay for it: Newton's Laws and Vectors each have three
+relevant chapters from their first 10 behind the option. The pass mark was chosen from the
+ratings it is measured against, so it catches a ranking that gets worse and says nothing
+about the 33 unrated topics.
