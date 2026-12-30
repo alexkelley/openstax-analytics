@@ -9,7 +9,7 @@ const topics = [...new Map(chapters.map((d) => [d.topic_slug, d.topic_name]))].m
 ```
 
 ```js
-const topic = view(Inputs.select(topics, {label: "Topic", format: (d) => d.name, value: topics.find((d) => d.slug === "newtons-laws")}));
+const topic = view(Inputs.select(topics, {label: "Topic", width: 380, format: (d) => d.name, value: topics.find((d) => d.slug === "newtons-laws")}));
 ```
 
 ```js
