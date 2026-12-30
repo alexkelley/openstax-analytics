@@ -22,8 +22,8 @@ college physics on my own time. I chose OpenStax because its open license let me
 the text around how I study. This project grew out of that: what can the book's own
 structure tell a learner, or an instructor planning a course?
 
-One answer: **86% of prerequisite concept uses rely on an earlier chapter**, and 43% on an
-earlier volume. Knowing what to review first matters.
+It can tell them what to review first: when a section relies on a concept taught earlier,
+**86% of the time it comes from a previous chapter**, not the current one.
 
 ## Can you trust the numbers?
 
