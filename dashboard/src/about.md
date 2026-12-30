@@ -17,6 +17,11 @@
 
 ## What is dbt?
 
+**The problem.** SQL is often scattered across scripts, dashboards, pipeline tools and
+spreadsheets, which makes tracing a dashboard number back to its source time-consuming and
+error-prone. dbt consolidates that SQL into one logical file structure, makes automated testing
+routine, and generates an interactive lineage graph. Together these help people trust the data.
+
 dbt (data build tool) is the transformation layer of a modern ELT pipeline. Once raw data is in
 a warehouse with a query engine (e.g. Snowflake, BigQuery, Redshift, DuckDB), you write each
 transformation as a SQL `SELECT` in its own file. dbt builds the tables and views for you, and
@@ -32,9 +37,13 @@ On top of that comes the workflow typical of professional software engineering. 
 - **More than one target:** DuckDB runs everything here. The project is also configured for
   Snowflake, and CI checks that it parses, but it hasn't been loaded there yet.
 
-dbt doesn't move or store data; the warehouse does the compute. What it changes is how analytics
-teams work: scattered SQL scripts and stored procedures become one tested, documented, reviewable
-codebase that business owners can trust.
+dbt doesn't move or store data; the warehouse does the compute.
+
+**Proof from this project.** An automated test compares each chapter's section, exercise and
+answer counts with the printed books. It caught a real error: two Volume 3 chapters were each one
+practice item short, because the source reuses the same ID in different sections. The query had
+run without errors and the totals looked plausible. With the key fixed, all 44 chapters match, and
+the test runs on every change. Each check like this gives people another reason to trust the numbers.
 
 ## A course is an ordered list of books
 
