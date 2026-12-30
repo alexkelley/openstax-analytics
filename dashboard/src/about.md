@@ -15,14 +15,14 @@
 4. **Metrics:** defined once in dbt's Semantic Layer and queried with MetricFlow; this
    site's headline numbers are those query results.
 
-## What is dbt?
+## What is dbt (data build tool)?
 
 **The problem.** SQL is often scattered across scripts, dashboards, pipeline tools and
 spreadsheets, which makes tracing a dashboard number back to its source time-consuming and
 error-prone. dbt consolidates that SQL into one logical file structure, makes automated testing
 routine, and generates an interactive lineage graph. Together these help people trust the data.
 
-dbt (data build tool) is the transformation layer of a modern ELT pipeline. Once raw data is in
+dbt is the transformation layer of a modern ELT pipeline. Once raw data is in
 a warehouse with a query engine (e.g. Snowflake, BigQuery, Redshift, DuckDB), you write each
 transformation as a SQL `SELECT` in its own file. dbt builds the tables and views for you, and
 works out the run order from the `ref()` calls between models.
