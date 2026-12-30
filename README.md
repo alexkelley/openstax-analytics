@@ -44,35 +44,61 @@ English, and automated tests check nearly all of them:
 
 ## How it works
 
+```mermaid
+flowchart LR
+    source["OpenStax source<br/>(CNXML on GitHub)"] -->|Python loader| raw[("DuckDB<br/>raw tables")]
+    subgraph dbt["dbt: 143 tests on every change"]
+        staging[Staging] --> intermediate[Intermediate] --> marts[Marts] --> metrics["Semantic Layer<br/>15 metrics"]
+    end
+    raw --> staging
+    marts -->|detail tables| site["Dashboard"]
+    metrics -->|headline numbers| site
+    dbt --> docs["dbt docs"]
 ```
-openstax/osbooks-university-physics-bundle   (sparse clone: collections + module CNXML, ~21 MB)
-        │  loader/extract.py   parse → data/raw/*.jsonl, one file per raw table
-        ▼
-DuckDB  raw.*                  loader/load_duckdb.py (full refresh)
-        │  dbt
-        ▼
-staging   stg_books, stg_chapters, stg_modules, stg_exercises, stg_figures,
-          stg_glossary_terms, stg_term_mentions, stg_links
-intermediate  int_exercises_numbered   chapter-wide problem numbers, as printed
-              int_sections_ordered     reading order and position within each course
-              int_concepts             glossary terms → concepts, homed at first definition
-              int_concept_usage        where each concept appears in body text
-              int_topic_sections, int_topic_terms, int_topic_chapter_usage, int_topic_chapters
-                                       topics → sections, key terms and chapters
-marts     dim_books, dim_chapters, dim_sections, dim_concepts
-          fct_exercises, fct_concept_usage
-          mart_section_prerequisites   section → later section, weighted by shared concepts
-          mart_section_metrics         size, practice and dependency per section
-          mart_chapter_study_plan      reading time and practice per chapter
-          mart_chapter_prerequisite_terms, mart_chapter_terms_used_later   its term lists
-          mart_topic_chapters          chapters for each topic, ranked for an instructor
-          mart_topic_chapter_questions, mart_topic_chapter_terms   its questions and key terms
-tests     keys, relationships, accepted values, unit tests of the ordering and usage rules, a
-          reconciliation test against the printed books, and warning-level signals
-metrics   Semantic Layer on mart_section_metrics: 15 metrics (simple, ratio, derived)
-          → MetricFlow queries → dashboard headline tables
-site      Observable Framework dashboard (/) + dbt docs with column lineage (/docs/)
-```
+
+### 1. Extract and load
+
+| Step | What it does |
+|---|---|
+| `loader/extract.py` | Sparse-clones `openstax/osbooks-university-physics-bundle` (collections and module CNXML only, ~21 MB) and parses it into `data/raw/*.jsonl`, one file per raw table |
+| `loader/load_duckdb.py` | Loads those files into DuckDB as `raw.*`, a full refresh each time |
+
+### 2. Staging: the source, cleaned up
+
+One model per kind of thing in the books: `stg_books`, `stg_chapters`, `stg_modules`,
+`stg_module_text`, `stg_exercises`, `stg_figures`, `stg_glossary_terms`, `stg_term_mentions`,
+`stg_links`.
+
+### 3. Intermediate: the logic
+
+| Model | What it works out |
+|---|---|
+| `int_exercises_numbered` | Chapter-wide problem numbers, as printed |
+| `int_sections_ordered` | Reading order and position within each course |
+| `int_concepts` | Glossary terms → concepts, each placed where it's first defined |
+| `int_concept_usage` | Where each concept appears in the body text |
+| `int_topic_sections`, `int_topic_terms`, `int_topic_chapter_usage`, `int_topic_chapters` | Topics → their sections, key terms and chapters |
+
+### 4. Marts: ready to use
+
+| Model | What it holds |
+|---|---|
+| `dim_books`, `dim_chapters`, `dim_sections`, `dim_concepts` | Dimensions |
+| `fct_exercises`, `fct_concept_usage` | Facts |
+| `mart_section_prerequisites` | Links from a section to the later sections that rely on it, weighted by shared concepts |
+| `mart_section_metrics` | Size, practice and dependency per section |
+| `mart_chapter_study_plan` | **Student:** reading time and practice per chapter |
+| `mart_chapter_prerequisite_terms`, `mart_chapter_terms_used_later` | **Student:** the plan's two term lists |
+| `mart_topic_chapters` | **Instructor:** chapters for each topic, ranked |
+| `mart_topic_chapter_questions`, `mart_topic_chapter_terms` | **Instructor:** the questions and key terms for each of those chapters |
+
+### 5. Tests, metrics and site
+
+| Part | What it covers |
+|---|---|
+| Tests | Keys, relationships, accepted values, unit tests of the ordering and usage rules, acceptance tests for both features, a reconciliation with the printed books, and warning-level signals |
+| Metrics | A Semantic Layer on `mart_section_metrics`: 15 metrics (simple, ratio, derived), queried with MetricFlow for the dashboard's headline tables |
+| Site | An Observable Framework dashboard (`/`) and dbt docs with column lineage (`/docs/`) |
 
 ### A course is an ordered list of books
 
