@@ -15,6 +15,27 @@
 4. **Metrics:** defined once in dbt's Semantic Layer and queried with MetricFlow; this
    site's headline numbers are those query results.
 
+## What is dbt?
+
+dbt (data build tool) is the transformation layer of a modern ELT pipeline. Once raw data is in
+a warehouse with a query engine (e.g. Snowflake, BigQuery, Redshift, DuckDB), you write each
+transformation as a SQL `SELECT` in its own file. dbt builds the tables and views for you, and
+works out the run order from the `ref()` calls between models.
+
+On top of that comes the workflow typical of professional software engineering. In this project:
+
+- **Version control:** every model, test and metric definition is in
+  [one git repository](https://github.com/alexkelley/openstax-analytics).
+- **Automated tests:** 143, including every chapter's counts reconciled with the printed books.
+- **Documentation:** the [dbt docs](./docs/) and their column-level lineage are generated from the code.
+- **Continuous integration:** the full pipeline runs on every pull request, before it merges.
+- **More than one target:** DuckDB runs everything here. The project is also configured for
+  Snowflake, and CI checks that it parses, but it hasn't been loaded there yet.
+
+dbt doesn't move or store data; the warehouse does the compute. What it changes is how analytics
+teams work: scattered SQL scripts and stored procedures become one tested, documented, reviewable
+codebase that business owners can trust.
+
 ## A course is an ordered list of books
 
 A course is an ordered list of books. Here it's *University Physics* Vols 1 → 2 → 3.

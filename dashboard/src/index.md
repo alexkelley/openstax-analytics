@@ -2,13 +2,17 @@
 toc: false
 ---
 
-# OpenStax Textbook Analytics
+# OpenStax Physics Textbook Analytics
 
-OpenStax *University Physics*, its volumes read in order as **one course**. Which sections
-depend on concepts defined earlier, in the same volume or a previous one, where terms
-appear before the course defines them, and how practice is spread across chapters. Built with **dbt v2 + DuckDB** from the books' CNXML
-source; every number on this page comes from the project's
-[Semantic Layer](./about#metrics) metrics.
+Plan what to study, or what to teach, from OpenStax's three-volume *University Physics*.
+
+- **Students:** get a [study plan for any chapter](./study-plan).
+- **Instructors:** find [the chapters that cover a topic](./topic-chapters).
+
+I built the pipeline with **dbt v2 and DuckDB** from the books' CNXML source, and the site
+with Observable Framework. For both features, I wrote the acceptance criteria first, then built
+with Claude Code and tested against them. Every number on this page comes from the project's
+[Semantic Layer](./about#metrics). New to dbt? See [what it is and how it's used here](./about#what-is-dbt).
 
 ```js
 import {bySource, chapterIndex, chapterTick, prerequisiteSources, volumesOf, withChapters} from "./components/load.js";

@@ -1,5 +1,5 @@
 export default {
-  title: "OpenStax Textbook Analytics",
+  title: "OpenStax Physics Textbook Analytics",
   root: "src",
   output: "dist",
   pages: [
