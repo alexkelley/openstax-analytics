@@ -12,7 +12,7 @@ Plan what to study, or what to teach, from OpenStax's three-volume *University P
 I built the pipeline with **dbt v2 and DuckDB** from the books' CNXML source, and the site
 with Observable Framework. For both features, I wrote the acceptance criteria first, then built
 with Claude Code and tested against them. Every number on this page comes from the project's
-[Semantic Layer](./about#metrics). New to dbt? See [what it is and how it's used here](./about#what-is-dbt).
+[Semantic Layer](./about#metrics). New to dbt? See [what it is and how it's used here](./about#what-is-dbt-data-build-tool).
 
 ```js
 import {bySource, chapterIndex, chapterTick, prerequisiteSources, volumesOf, withChapters} from "./components/load.js";
