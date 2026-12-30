@@ -71,7 +71,7 @@ mf query --metrics prerequisite_concepts,earlier_chapter_prerequisite_share \
 
 | Chapters | Sections | Exercises | Answer coverage | Prerequisite uses from earlier chapters | …from earlier volumes |
 |---|---|---|---|---|---|
-| 44 | 314 | 4,646 | 50% | 86% (4,962 of 5,784) | 43% (2,461 of 5,784) |
+| 44 | 314 | 4,646 | 50% | 86% (4,876 of 5,693) | 43% (2,423 of 5,693) |
 
 ### Strict SQL analysis
 
@@ -83,17 +83,17 @@ runs it on every push, and it also produces the column-level lineage shown in th
 ### What the marts show
 
 - **997 concepts** from 1,024 glossary entries (a term a later volume defines again stays
-  one concept). 7,992 concept-section uses: 981 defining, 5,784 after definition (the
-  prerequisite edges), 1,227 before the course defines the term.
+  one concept). 7,885 concept-section uses: 981 defining, 5,693 after definition (the
+  prerequisite edges), 1,211 before the course defines the term.
 - **The course reaches back:** 86% of prerequisite uses rely on an earlier chapter rather
-  than earlier in the same chapter, and 43% on an earlier volume; 3,654 of 4,041
+  than earlier in the same chapter, and 43% on an earlier volume; 3,646 of 4,033
   prerequisite edges cross chapters.
-- **Strongest links between chapters:** Vol 2 §5.1 Electric Charge → Vol 3 §11.1,
-  Vol 3 §6.4, Vol 2 §7.2; Vol 1 §2.1 Scalars and Vectors → Vol 2 §5.4; Vol 1 §15.1 Simple
-  Harmonic Motion → Vol 1 §16.2, §16.4.
-- **Most dependent sections:** Vol 3 §11.7 Evolution of the Early Universe (61 prerequisite
-  concepts, 46 from earlier chapters), Vol 3 §7.6 quantum tunneling, Vol 3 §11.4 particle
-  accelerators, Vol 3 §9.8 superconductivity.
+- **Strongest links between chapters:** Vol 2 §5.1 Electric Charge → Vol 2 §7.2; Vol 1 §2.1
+  Scalars and Vectors → Vol 2 §5.4; Vol 1 §15.1 Simple Harmonic Motion → Vol 1 §16.2, §16.4
+  (7 shared concepts each).
+- **Most dependent sections:** Vol 3 §11.7 Evolution of the Early Universe (60 prerequisite
+  concepts, 45 from earlier chapters), Vol 3 §11.4 particle accelerators, Vol 3 §7.6 quantum
+  tunneling, Vol 3 §7.5 the quantum harmonic oscillator.
 - **Used before defined:** "speed of light" appears in 28 sections before the glossary
   defines it. Single-word terms ("work", "order", "system") are also everyday words, so
   `dim_concepts.term_word_count` lets analysis rank multi-word terms first.
