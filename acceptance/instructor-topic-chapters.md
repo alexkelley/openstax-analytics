@@ -2,7 +2,7 @@
 
 **Status:** Criteria agreed 2026-12-23 (Alex); ITC-4 changed and the ITC-7 pass mark
 agreed 2026-12-30. Tests written for ITC-1 to ITC-4 and ITC-7, switched off until the model
-is built. Most relevance ratings are still waiting for review.
+is built. Alex reviewed all 135 relevance ratings on 2026-12-30.
 
 **User:** an instructor teaching topics from OpenStax, in whatever order suits the course
 ([decisions 005 and 006](../DECISIONS.md)).
@@ -22,7 +22,7 @@ check them. The figures come from a prototype run on the data as of 2026-12-23.
 | ITC-4 | The first 5 chapters are shown, with an option to see the rest. With 5 or fewer, there is no such option. | 5 shown, 37 more; Inductance has 6, so 1 more |
 | ITC-5 | Each chapter lists the numbers of its end-of-chapter questions on the topic that have answers in the book. Every chapter that teaches or also covers the topic has at least one. Any other chapter with none says so. | Vol 1 ch 5 has 41, ch 6 has 53 |
 | ITC-6 | Each chapter shows up to three of the topic's key terms that put it on the list. | Vol 1 ch 16, Waves: "tension" first |
-| ITC-7 | The chapters shown are relevant, measured against ratings made by people. No topic has a "not relevant" chapter in its first 3, or more than one in its first 5. Across all the first 5s, at least 90% are relevant or partly relevant. | Newton's Laws: all 5 relevant (draft ratings) |
+| ITC-7 | The chapters shown are relevant, measured against ratings made by people. No topic has a "not relevant" chapter in its first 3, or more than one in its first 5. Across all the first 5s, at least 90% are relevant or partly relevant. | Newton's Laws: all 5 relevant |
 
 **Relevant** (ITC-3) is a weighted count: how often the chapter uses the topic's key terms,
 with terms used throughout the course counting less. It is the rule CSP-3 uses.
@@ -62,7 +62,7 @@ any the ranking missed.
 
 Claude drafted the ratings on 2026-12-23 from the chapter text, without the scores in view,
 though it had seen earlier rankings for four of the topics. A rating counts once
-`reviewed_by` is filled in. The ratings test the ranking and are never used to produce it.
+`reviewed_by` is filled in. Alex reviewed all 135 on 2026-12-30 and changed none. The ratings test the ranking and are never used to produce it.
 
 The pass mark was chosen from the same ratings, so it guards against the ranking getting
 worse. It doesn't show how well the ranking does on the 33 topics nobody rated.
