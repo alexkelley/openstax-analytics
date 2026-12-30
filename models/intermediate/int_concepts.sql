@@ -21,6 +21,9 @@ select
     -- Match on the term without a trailing parenthetical: "binding energy (be)" ->
     -- "binding energy", "simple magnifier (or magnifying glass)" -> "simple magnifier".
     trim(regexp_replace(term_normalized, '\s*\(.*\)\s*$', '')) as match_term,
+    -- "henry" is a unit, "Henry" a person: units named after people only count in lower case.
+    trim(regexp_replace(term_normalized, '\s*\(.*\)\s*$', ''))
+        in (select unit_name from {{ ref('units_named_after_people') }}) as is_case_sensitive,
     term_text                                     as term_display,
     module_key                                    as defining_section_key,
     book_slug                                     as defining_book_slug,

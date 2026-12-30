@@ -2,8 +2,8 @@
 """
 Export dashboard data from the marts to dashboard/src/data/*.csv.
 
-Only derived data goes out: counts, section titles and glossary term names. No body
-text or definitions. The site shows one course, set by COURSE. Published output is derived from OpenStax content and carries its
+Only derived data goes out: counts, titles, glossary term names and question numbers. No
+body text, question text or definitions. The site shows one course, set by COURSE. Published output is derived from OpenStax content and carries its
 CC BY-NC-SA 4.0 license (see LICENSE.md and the dashboard footer).
 """
 import os
@@ -76,6 +76,19 @@ QUERIES = {
         join main.dim_chapters c using (chapter_key)
         where c.course_slug = '{course}'
         order by c.course_chapter_number, t.list desc, t.term_rank""",
+    "topic_chapters": """
+        select m.topic_slug, m.topic_name, m.chapter_rank, m.shown_first, m.topic_group,
+               m.chapter_reference, m.chapter_title, m.reading_minutes,
+               (select string_agg(t.term, '; ' order by t.term_rank)
+                from main.mart_topic_chapter_terms t
+                where t.topic_slug = m.topic_slug and t.chapter_key = m.chapter_key) as terms,
+               m.answered_questions,
+               (select string_agg(q.problem_number, ', ' order by q.problem_number)
+                from main.mart_topic_chapter_questions q
+                where q.topic_slug = m.topic_slug and q.chapter_key = m.chapter_key) as question_numbers
+        from main.mart_topic_chapters m
+        where m.course_slug = '{course}'
+        order by m.topic_order, m.chapter_rank""",
 }
 
 

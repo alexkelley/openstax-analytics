@@ -1,6 +1,7 @@
 # Loader (phase 1)
 
-Python that clones the OpenStax source repos listed in `seeds/book_registry.csv`, parses the
+Python that clones the OpenStax source repos listed in `seeds/book_registry.csv`, at
+the commit pinned there, parses the
 CNXML collections and modules, and loads raw tables (books, chapters, modules, glossary
 terms, exercises, figures, cross-references) into DuckDB or Snowflake.
 

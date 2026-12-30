@@ -71,6 +71,9 @@ unit_tests:
       definition. The same term in another course is a separate concept.
     model: int_concepts
     given:
+      - input: ref('units_named_after_people')
+        rows:
+          - {unit_name: henry}
       - input: ref('stg_glossary_terms')
         rows:
           - {definition_key: d1, module_key: p1s1, book_slug: phys-1, term_normalized: force, term_text: force}
@@ -85,3 +88,26 @@ unit_tests:
       rows:
         - {course_slug: physics, defining_section_key: p1s1, definition_count: 2, books_defining: 2}
         - {course_slug: anatomy, defining_section_key: a1s1, definition_count: 1, books_defining: 1}
+
+  - name: a_person_is_not_a_unit
+    description: >
+      "henry" the unit counts only in lower case, so Henry Cavendish isn't a use of it.
+      Other terms match whatever their case.
+    model: int_concept_usage
+    given:
+      - input: ref('int_concepts')
+        rows:
+          - {concept_key: henry, course_slug: physics, match_term: henry, is_case_sensitive: true}
+          - {concept_key: inertia, course_slug: physics, match_term: inertia, is_case_sensitive: false}
+      - input: ref('int_sections_ordered')
+        rows:
+          - {section_key: person, course_slug: physics}
+          - {section_key: unit, course_slug: physics}
+      - input: ref('stg_module_text')
+        rows:
+          - {module_key: person, body_text: "Henry Cavendish. Inertia, inertia.", body_text_lower: "henry cavendish. inertia, inertia."}
+          - {module_key: unit, body_text: "Joseph Henry: one henry, two henrys.", body_text_lower: "joseph henry: one henry, two henrys."}
+    expect:
+      rows:
+        - {concept_key: inertia, section_key: person, mention_count: 2}
+        - {concept_key: henry, section_key: unit, mention_count: 2}

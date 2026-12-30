@@ -59,6 +59,10 @@ models:
           - accepted_values:
               arguments:
                 values: [conceptual_question, problem, additional_problem, challenge_problem, check_your_understanding]
+      - name: problem_text_lower
+        description: >
+          The question's text in lower case, without its solution. Used to match questions to
+          topics (ITC-5); not carried into the marts or published.
 
   - name: stg_figures
     columns:

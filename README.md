@@ -17,7 +17,7 @@ term used before the course defines it? How does exercise coverage vary by chapt
 **Status:** phase 3 done: a Semantic Layer of 15 metrics, queried with MetricFlow, feeds
 a public [dashboard](https://alexkelley.github.io/openstax-analytics/). Underneath: marts for
 sections, concepts, exercises and a prerequisite graph across University Physics Vols 1–3,
-101 tests (acceptance and unit tests, reconciliation with the printed books, strict SQL type-checking)
+143 tests (acceptance and unit tests, reconciliation with the printed books, strict SQL type-checking)
 and column-level lineage in the docs. See the roadmap below.
 
 ## How it works
@@ -35,12 +35,16 @@ intermediate  int_exercises_numbered   chapter-wide problem numbers, as printed
               int_sections_ordered     reading order and position within each course
               int_concepts             glossary terms → concepts, homed at first definition
               int_concept_usage        where each concept appears in body text
+              int_topic_sections, int_topic_terms, int_topic_chapter_usage, int_topic_chapters
+                                       topics → sections, key terms and chapters
 marts     dim_books, dim_chapters, dim_sections, dim_concepts
           fct_exercises, fct_concept_usage
           mart_section_prerequisites   section → later section, weighted by shared concepts
           mart_section_metrics         size, practice and dependency per section
           mart_chapter_study_plan      reading time and practice per chapter
           mart_chapter_prerequisite_terms, mart_chapter_terms_used_later   its term lists
+          mart_topic_chapters          chapters for each topic, ranked for an instructor
+          mart_topic_chapter_questions, mart_topic_chapter_terms   its questions and key terms
 tests     keys, relationships, accepted values, unit tests of the ordering and usage rules, a
           reconciliation test against the printed books, and warning-level signals
 metrics   Semantic Layer on mart_section_metrics: 15 metrics (simple, ratio, derived)
@@ -131,7 +135,7 @@ Current load (3 books): 44 chapters, 338 modules, 5,001 exercises, 1,287 figures
 
 ```bash
 python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-.venv/bin/python loader/extract.py                       # sparse-clones the source into data/src/
+.venv/bin/python loader/extract.py                       # sparse-clones the source, at the pinned commit, into data/src/
 .venv/bin/python loader/load_duckdb.py
 .venv/bin/dbt build --profiles-dir .                     # DuckDB, local file openstax.duckdb
 .venv/bin/dbt build --profiles-dir . --target snowflake  # needs SNOWFLAKE_* env vars
@@ -160,20 +164,21 @@ Snowflake uses key-pair authentication; set `SNOWFLAKE_ACCOUNT`, `SNOWFLAKE_USER
 
 Before phase 4: one feature for each of two users. The
 [chapter study plan](https://alexkelley.github.io/openstax-analytics/study-plan), for a student
-studying on their own, is built. ✅ Next is a view for an instructor planning a course. What each
+studying on their own, is built. ✅ So is [chapters for a topic](https://alexkelley.github.io/openstax-analytics/topic-chapters),
+for an instructor teaching by topic. ✅ What each
 has to do is agreed first, in [acceptance/](acceptance/). Why:
 [DECISIONS.md](DECISIONS.md), the project's decision log.
 
 ## Site
 
 - **Dashboard:** https://alexkelley.github.io/openstax-analytics/ (chapter study plan,
-  prerequisites, concepts, exercises, method). [Observable Framework](https://observablehq.com/framework/)
+  chapters for a topic, prerequisites, concepts, exercises, method). [Observable Framework](https://observablehq.com/framework/)
   static site, source in `dashboard/`.
 - **dbt docs:** https://alexkelley.github.io/openstax-analytics/docs/ (lineage graph with
   column-level lineage, model and column docs, tests).
 
-`scripts/build_site.sh` exports dashboard data (MetricFlow queries + mart extracts, counts
-and titles only), builds the dashboard, and adds the docs app with its metadata (no compiled
+`scripts/build_site.sh` exports dashboard data (MetricFlow queries + mart extracts: counts,
+titles, key term names and question numbers, no book text), builds the dashboard, and adds the docs app with its metadata (no compiled
 SQL, run artifacts or data). CI publishes it on every push to `main`, so it carries no
 local paths.
 

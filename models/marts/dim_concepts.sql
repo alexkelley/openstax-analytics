@@ -4,6 +4,7 @@ select
     c.term_normalized,
     c.term_display,
     c.match_term,
+    c.is_case_sensitive,
     array_length(string_split(c.match_term, ' '))          as term_word_count,
     c.defining_section_key,
     c.defining_book_slug,

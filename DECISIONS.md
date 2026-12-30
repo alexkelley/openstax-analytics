@@ -131,8 +131,9 @@ all match the previous version row for row.
 - **Proposed by:** Alex chose the study plan as the student feature and moved this work
   ahead of the rest of the roadmap; Claude proposed limiting the scope to one feature
   per user and writing the criteria before the model
-- **Status:** Student feature built 2026-12-22 (branch `chapter-study-plan`); instructor
-  feature accepted, not built
+- **Status:** Student feature built 2026-12-22 (branch `chapter-study-plan`); the
+  instructor question is replaced by
+  [005](#005--the-instructor-starts-from-a-topic-not-a-chapter-range)
 
 **Context.** 002 listed about ten questions for two users, too many to build at once.
 Claude first suggested a narrower student feature: what to review before one section.
@@ -166,3 +167,155 @@ Kirchhoff's rules to standing waves.
 **Why.** Every existing check passes on this data, and a 33-section review list still
 wouldn't help a student. The missing piece is an agreed definition of a good plan, and
 that has to come before the SQL.
+
+---
+
+## 005 — The instructor starts from a topic, not a chapter range
+
+- **Date:** 2026-12-23
+- **Proposed by:** Alex (start from a topic; take the topics from the book's titles; rank
+  the results by how much each chapter uses the topic's terms). Claude proposed keeping
+  the topic list in seeds instead of the loader, and drafted it; Alex reviewed it
+- **Status:** Topic list built 2026-12-23 (branch `instructor-topics`); the feature is
+  accepted, not built, and its acceptance criteria come first
+
+**Context.** 004 gave the instructor the question "If I teach chapters X–Y, what do
+students need from outside them?" Alex pointed out that an instructor starts from a topic,
+such as Newton's Laws, and wants the chapters that go with it. The model had no topics,
+only key terms, and those don't stand in for them: no key term is called "Newton's Laws",
+and the nearest, "newton", is mostly the unit.
+
+**Decision.**
+
+- **Two seeds.** `topics.csv` lists 43 topics distilled from the chapter and section
+  titles. `topic_sections.csv` says which sections teach each one.
+- **One primary topic per section**, so totals don't count a section twice. A section can
+  also be listed under a second topic if an instructor assigning that topic would
+  plausibly assign the section.
+- **Topics join to key terms through the section** that defines the term, so topic names
+  are never matched against the text.
+- **Long result lists are fine if they're ranked.** Vectors are used almost everywhere,
+  and the list should say so. The ranking rule is settled in the acceptance criteria.
+
+**Why seeds, not the loader.** The raw tables hold what the books say. Grouping titles
+into topics is a judgment, so it belongs in a file that people can review and tests can
+check. The chapter introductions were considered as a source too, but the section titles
+are more specific.
+
+**Consequences.** Another course needs its own topic list. The chapter-range question from
+004 may return as a second step: what students need before a topic's chapters.
+
+---
+
+## 006 — The two users differ in how they move through the book
+
+- **Date:** 2026-12-23
+- **Proposed by:** Alex
+- **Status:** Accepted; guides the instructor feature and the website
+
+**Context.** 002 named two users but didn't say what makes their needs different. Without
+that, both sets of pages could end up showing the same thing.
+
+**Decision.**
+
+| | Student | Instructor |
+|---|---|---|
+| **Committed to** | Reading the whole text, in order | Teaching topics from the OpenStax text |
+| **Moves through it** | Chapter by chapter | Wherever a topic is covered |
+| **Wants** | To save time and focus on the concepts that carry over from earlier chapters and on to later ones | To find where a topic is covered |
+| **Starts from** | A chapter | A topic |
+
+**Why.** This is a choice, not a finding: some students skip around, and some instructors
+teach straight through. Drawing the line here lets one data source answer two different
+questions, so the site can tell two stories.
+
+**Consequences.** The study plan (004) already fits the student: terms to review first are
+what carries over, and terms used later are what carries on. The instructor's results are
+ordered by relevance to the topic, not by reading order.
+
+---
+
+## 007 — Pin the source text, and test relevance against ratings made by people
+
+- **Date:** 2026-12-23
+- **Proposed by:** Alex (a reviewed relevance table); Claude (pin the source, use the
+  ratings only as a test)
+- **Status:** Pin built 2026-12-23 (branch `instructor-topics`); ratings drafted, waiting
+  for Alex's review
+
+**Context.** For a topic, the main way to fail is to list chapters that have little to do
+with it, and no count or null check catches that. Alex proposed rating chapters by hand,
+since the books change rarely. Checking that turned up a gap: the loader read whatever
+text OpenStax had published that day, so a rating or a result could go out of date without
+any change on our side.
+
+**Decision.**
+
+- **Pin.** `book_registry.csv` names the commit of the OpenStax source to load, and a test
+  fails if the loaded text is from another one.
+- **Ratings.** `topic_chapter_relevance.csv` holds a rating, a reason and the commit it was
+  made at. A test warns when the pin moves on.
+- **Ratings test the ranking and don't feed it.** A list built from the ratings would always
+  agree with them, and would say nothing about the topics nobody rated.
+
+**First result.** Against the draft ratings, 49 of the 100 chapters in ten top-10 lists are
+relevant, 27 partly and 24 not. Newton's Laws and Vectors have none in the last group;
+Quantum Mechanics has 6. Always showing 10 chapters pads the list for a narrow topic. What
+to do about it is decided after the review.
+
+---
+
+## 008 — Show five chapters for a topic, and set the pass mark for relevance
+
+- **Date:** 2026-12-30
+- **Proposed by:** Claude (five chapters, the pass mark); agreed by Alex
+- **Status:** Built 2026-12-30 (branch `instructor-topics`). Alex reviewed all 135 ratings the same day and changed none, so the figures
+  below stand
+
+**Context.** 007 found that always showing 10 chapters pads the list for a narrow topic: 24
+of the 100 chapters shown were rated not relevant.
+
+**Options.** "Useful" means relevant or partly relevant.
+
+| Option | Useful | Worst topic | Relevant chapters behind "see the rest" |
+|---|---|---|---|
+| Show 10 | 76% | 40% | 0 |
+| Up to 10, dropping scores under 30 unless a section covers the topic | 91% | 60% | 3 |
+| **Show 5** | **96%** | **80%** | **12** |
+
+**Decision.**
+
+- **Show 5**, with an option to see the rest (ITC-4). It is easy to explain and has no
+  score cutoff tuned to these ratings.
+- **Pass mark** (ITC-7): no "not relevant" chapter in a topic's first 3, at most one in its
+  first 5, and at least 90% useful across all the first 5s.
+- **Only reviewed ratings count.** A separate test warns about chapters in the first 5s
+  whose rating nobody has signed.
+
+**Consequences.** Broad topics pay for it: Newton's Laws and Vectors each have three
+relevant chapters from their first 10 behind the option. The pass mark was chosen from the
+ratings it is measured against, so it catches a ranking that gets worse and says nothing
+about the 33 unrated topics.
+
+---
+
+## 009 — Units named after people count only in lower case
+
+- **Date:** 2026-12-30
+- **Proposed by:** Claude; Alex approved fixing the "henry" match, and Claude widened the
+  fix to every unit named after a person
+- **Status:** Built (branch `instructor-topics`)
+
+**Context.** Terms are matched by spelling, ignoring case. For Inductance, "henry" the unit
+matched Henry Cavendish and William Henry Bragg, so Gravitation and Diffraction were in its
+first 5. The same thing happened with other units: 302 of the 320 mid-sentence matches for
+"newton" were capitalized, mostly Newton's laws and Newton himself.
+
+**Decision.** `units_named_after_people.csv` lists these units, and they match in lower case
+only. Written out, a unit is in lower case, so this is the books' own convention.
+
+**Effect.** Two of the 43 first-5 lists changed: Inductance lost its two wrong chapters, and
+Magnetic Fields and Forces lost Vol 2 ch 6. No list for a rated topic changed. In the study
+plan, 8 of the 43 "review first" lists and 6 of the 43 "worth learning well" lists changed.
+
+**Limit.** A unit that starts a sentence isn't counted. Other double meanings remain ("node").

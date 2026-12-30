@@ -1,0 +1,44 @@
+topic_slug,course_slug,topic_order,topic_name
+units-and-measurement,university-physics,1,Units and Measurement
+vectors,university-physics,2,Vectors
+kinematics,university-physics,3,Kinematics
+circular-motion,university-physics,4,Circular Motion
+newtons-laws,university-physics,5,Newton's Laws
+friction,university-physics,6,Friction
+work-and-kinetic-energy,university-physics,7,"Work, Kinetic Energy, and Power"
+conservation-of-energy,university-physics,8,Potential Energy and Conservation of Energy
+momentum-and-collisions,university-physics,9,Momentum and Collisions
+rotation-and-angular-momentum,university-physics,10,"Rotation, Torque, and Angular Momentum"
+static-equilibrium,university-physics,11,Static Equilibrium
+elasticity,university-physics,12,"Stress, Strain, and Elasticity"
+gravitation,university-physics,13,Gravitation
+fluids,university-physics,14,Fluids
+oscillations,university-physics,15,Oscillations
+waves,university-physics,16,Waves
+sound,university-physics,17,Sound
+temperature-and-heat,university-physics,18,Temperature and Heat
+kinetic-theory,university-physics,19,Kinetic Theory of Gases
+first-law-of-thermodynamics,university-physics,20,First Law of Thermodynamics
+second-law-and-entropy,university-physics,21,Second Law of Thermodynamics and Entropy
+electric-charge-and-fields,university-physics,22,Electric Charge and Electric Fields
+gauss-law,university-physics,23,Gauss's Law
+electric-potential,university-physics,24,Electric Potential
+capacitance,university-physics,25,Capacitors and Capacitance
+current-and-resistance,university-physics,26,"Current, Resistance, and Ohm's Law"
+dc-circuits,university-physics,27,DC Circuits
+magnetic-fields-and-forces,university-physics,28,Magnetic Fields and Forces
+sources-of-magnetic-fields,university-physics,29,Sources of Magnetic Fields
+electromagnetic-induction,university-physics,30,Electromagnetic Induction
+inductance,university-physics,31,Inductance
+ac-circuits,university-physics,32,AC Circuits
+electromagnetic-waves,university-physics,33,Maxwell's Equations and Electromagnetic Waves
+reflection-and-refraction,university-physics,34,Reflection and Refraction
+mirrors-and-lenses,university-physics,35,"Mirrors, Lenses, and Optical Instruments"
+interference-and-diffraction,university-physics,36,Interference and Diffraction
+relativity,university-physics,37,Special Relativity
+photons-and-matter-waves,university-physics,38,Photons and Matter Waves
+quantum-mechanics,university-physics,39,Quantum Mechanics
+atomic-structure,university-physics,40,Atomic Structure
+solids-and-semiconductors,university-physics,41,"Molecules, Solids, and Semiconductors"
+nuclear-physics,university-physics,42,Nuclear Physics
+particle-physics-and-cosmology,university-physics,43,Particle Physics and Cosmology

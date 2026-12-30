@@ -4,6 +4,7 @@ export default {
   output: "dist",
   pages: [
     {name: "Chapter study plan", path: "/study-plan"},
+    {name: "Chapters for a topic", path: "/topic-chapters"},
     {name: "Prerequisites", path: "/prerequisites"},
     {name: "Concepts", path: "/concepts"},
     {name: "Exercises", path: "/exercises"},
